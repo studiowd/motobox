@@ -1,0 +1,135 @@
+---
+// src/components/GoogleReviews.astro
+
+interface Review {
+  author: string;
+  reviewsCount: string;
+  rating: number;
+  date: string;
+  comment: string;
+  vehicle?: string;
+}
+
+const googleReviews: Review[] = [
+  {
+    author: "Nestor Stuchi",
+    reviewsCount: "Cliente verificado",
+    rating: 5,
+    date: "Google Maps",
+    comment:
+      "Impecable el trabajo, Martín muy atento y educado, muchas gracias por la atención y el detalle.",
+    vehicle: "Chapa y Pintura Automotriz",
+  },
+  {
+    author: "Nicolás Manzone",
+    reviewsCount: "Cliente frecuente",
+    rating: 5,
+    date: "Google Maps",
+    comment:
+      "Laburan de 10. Soy cliente hace varios años y siempre responden con prolijidad y cumplimiento.",
+    vehicle: "Taller Cantón Hurlingham",
+  },
+  {
+    author: "Emiliano R.",
+    reviewsCount: "Moto Box & Pintura",
+    rating: 5,
+    date: "Google Maps",
+    comment:
+      "Excelente atención y nivel de detalle. Llevé la moto por una caída, se encargaron de todo el proceso y la terminación estética quedó impecable. Súper recomendados en Zona Oeste.",
+    vehicle: "Yamaha FZ-150 FI",
+  },
+];
+---
+
+<section
+  data-track-section="google_reviews"
+  class="py-20 bg-[#0a0a0c] border-t border-neutral-800/80 relative overflow-hidden"
+>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-6 space-y-12 relative z-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-red-600/10 border border-red-600/30 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-red-600"></span>
+          <span class="font-emblem text-red-500 text-[10px] tracking-widest uppercase">
+            Opiniones Verificadas en Hurlingham
+          </span>
+        </div>
+        <h2 class="font-headline text-2xl sm:text-4xl text-white">
+          Lo que opinan <span class="text-red-600">nuestros clientes</span>
+        </h2>
+      </div>
+
+      <a
+        href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD2cqcYO5vJURquPia4rmoZs"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-location="reviews_badge"
+        class="card-industrial rounded-2xl px-6 py-4 flex items-center gap-4 bg-[#111115] border-neutral-800 hover:border-red-600/50"
+      >
+        <div class="text-3xl font-headline text-white">5.0</div>
+        <div class="space-y-0.5">
+          <div
+            class="flex text-amber-400 text-sm tracking-widest"
+            aria-label="5 de 5 estrellas"
+          >
+            ★★★★★
+          </div>
+          <p class="text-[11px] text-neutral-400 font-tech">
+            Calificación en Google Maps ↗
+          </p>
+        </div>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {googleReviews.map((review) => (
+        <article class="card-industrial rounded-2xl p-6 space-y-5 bg-gradient-to-br from-[#121216] to-[#0c0c0f] border-neutral-800 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center">
+              <div
+                class="flex text-amber-400 text-xs tracking-wider"
+                aria-label={`${review.rating} estrellas`}
+              >
+                {"★".repeat(review.rating)}
+              </div>
+              <span class="text-[10px] text-neutral-500 font-tech uppercase tracking-wider">
+                {review.date}
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-neutral-300 font-tech leading-relaxed">
+              “{review.comment}”
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-neutral-800/70 flex items-center justify-between gap-3">
+            <div>
+              <h3 class="font-headline text-xs text-white">{review.author}</h3>
+              <span class="text-[10px] text-red-500 font-emblem block mt-0.5">
+                {review.vehicle}
+              </span>
+            </div>
+            <span class="text-[10px] text-neutral-500 border border-neutral-800 px-2 py-0.5 rounded-full">
+              {review.reviewsCount}
+            </span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="text-center pt-1">
+      <a
+        href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD2cqcYO5vJURquPia4rmoZs"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-location="reviews_footer_link"
+        class="inline-flex items-center gap-2 text-xs font-headline text-neutral-300 hover:text-white transition-colors border-b border-red-600/60 hover:border-red-500 pb-1"
+      >
+        <span>Ver todas las reseñas en Google Maps</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,79 @@
+---
+// src/layouts/SpecialtyLayout.astro
+import BaseLayout from "./BaseLayout.astro";
+import { getWhatsAppUrl, type WhatsAppTopic } from "../utils/whatsapp";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  hideHeader?: boolean;
+  hideReviews?: boolean;
+  eyebrow?: string;
+  ctaTitle?: string;
+  ctaDescription?: string;
+  ctaLabel?: string;
+  whatsappTopic?: WhatsAppTopic;
+}
+
+const {
+  title,
+  description,
+  image,
+  hideHeader = false,
+  hideReviews = false,
+  eyebrow = "TALLER CANTÓN · CENTENERA 908, HURLINGHAM",
+  ctaTitle = "¿COORDINAMOS UN TURNO PARA TU VEHÍCULO?",
+  ctaDescription = "Evaluamos el estado del vehículo o moto, definimos el alcance del trabajo y coordinamos día y horario por WhatsApp.",
+  ctaLabel = "Solicitar turno por WhatsApp",
+  whatsappTopic = "turno",
+} = Astro.props;
+
+const whatsappUrl = getWhatsAppUrl(whatsappTopic);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  hideHeader={hideHeader}
+  hideReviews={hideReviews}
+>
+  <slot name="head" slot="head" />
+
+  <div class="bg-[#0a0a0a] text-white">
+    <slot />
+
+    <section class="border-t border-neutral-800 bg-[#121216] py-18">
+      <div class="mx-auto max-w-4xl px-6 text-center space-y-4">
+        <p class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+          {eyebrow}
+        </p>
+        <h2 class="font-headline font-bold text-2xl sm:text-4xl text-white">
+          {ctaTitle}
+        </h2>
+        <p class="mx-auto max-w-xl text-xs sm:text-sm leading-relaxed text-neutral-300">
+          {ctaDescription}
+        </p>
+        <div class="pt-3 flex flex-wrap justify-center gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 hover:bg-red-500 px-6 py-4 font-headline text-xs uppercase tracking-wider text-white transition"
+          >
+            <span>{ctaLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="/trabajos/"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-700 hover:border-red-600 px-6 py-4 font-headline text-xs uppercase tracking-wider text-white transition"
+          >
+            <span>Ver trabajos</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

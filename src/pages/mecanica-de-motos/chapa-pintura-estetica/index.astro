@@ -1,0 +1,373 @@
+---
+// src/pages/mecanica-de-motos/chapa-pintura-estetica/index.astro
+import MotoBoxSubpageLayout from "../../../layouts/MotoBoxSubpageLayout.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../../utils/whatsapp";
+import { PRECIOS_MOTO_PINTURA } from "../../../data/precios";
+
+const whatsappMecanica = getWhatsAppUrl("mecanica");
+const SITE_URL = "https://tallercanton.com.ar";
+
+const redes = {
+  instagram: "https://www.instagram.com/motoboxcanton/",
+  instagramReels: "https://www.instagram.com/motoboxcanton/reels/",
+  tiktok: "https://www.tiktok.com/@motoboxcanton",
+  maps: "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  whatsapp: whatsappMecanica,
+  telefonoVisible: PHONE_LABELS.motobox,
+  direccion: "Centenera 908, Hurlingham, Buenos Aires",
+  horariosCortos: "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+};
+
+const accesosHero = [
+  { label: "Pintura de Tanques", href: "#servicio-tanques" },
+  { label: "Cachas y Carenados", href: "#servicio-cachas" },
+  { label: "Precios Orientativos", href: "#precios" },
+  { label: "Arreglos por Caída", href: "#servicio-caida" },
+];
+
+const motoVideo =
+  "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/Aprilia%20457%20-%20360_%20(1).mp4";
+
+const servicios = [
+  {
+    id: "servicio-tanques",
+    titulo: "Pintura de Tanques de Moto",
+    subtitulo: "Desabollado fino, base y laca con respaldo de Taller Cantón",
+    icono: "spray",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+    video: motoVideo,
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar de forma particular por pintura de tanque de moto:",
+    ),
+    ctaLabel: "Consultar Tanque",
+    items: [
+      "Desarme seguro de bomba, grifo y accesorios en Moto Box",
+      "Corrección de bollos leves, nivelación e igualación de color original",
+      "Aplicación de pintura y barniz alto brillo de primera línea",
+      "Colocación cuidadosa de calcos/insignias bajo o sobre laca",
+    ],
+  },
+  {
+    id: "servicio-cachas",
+    titulo: "Reparación de Cachas y Carenados",
+    subtitulo: "Recuperación de plásticos ABS, guardabarros y colines",
+    icono: "hammer",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/123_C.webp",
+    video: motoVideo,
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar de forma particular por reparación y pintura de cachas de mi moto:",
+    ),
+    ctaLabel: "Consultar Cachas",
+    items: [
+      "Reconstrucción de fisuras leves, pestañas y anclajes recuperables",
+      "Promotor de adherencia específico para plásticos de motocicleta",
+      "Pintura parcial, bicapa/tricapa o renovación estética completa",
+      "Montaje final con tornillería y encastres controlados",
+    ],
+  },
+  {
+    id: "servicio-caida",
+    titulo: "Recuperación Particular por Caída",
+    subtitulo: "Estética + revisión mecánica en el mismo lugar",
+    icono: "shield",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+    video: motoVideo,
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Tuve una caída con mi moto y quiero consultar de modo particular por arreglos estéticos y mecánicos:",
+    ),
+    ctaLabel: "Evaluar Caída",
+    items: [
+      "Revisión conjunta de dirección, barrales, manubrio, pedaleras y levas",
+      "Reparación estética de tanque, cachas, tapas y punteras rayadas",
+      "Presupuesto unificado sin trasladar piezas entre talleres distintos",
+      "Modalidad exclusiva particular abonando el cliente (no tomamos seguros de motos)",
+    ],
+  },
+  {
+    id: "servicio-pulido-moto",
+    titulo: "Pulido y Terminación Estética",
+    subtitulo: "Corrección de micro-rayas, acrílicos y protección",
+    icono: "sparkle",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg",
+    video: motoVideo,
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar por pulido y terminación estética para mi moto:",
+    ),
+    ctaLabel: "Consultar Estética",
+    items: [
+      "Pulido de tanque y carenados marcados por roce de campera o lavado",
+      "Recuperación de parabrisas, burbujas y ópticas opacas",
+      "Sellado protector UV para conservar brillo y facilitar lavado",
+      "Ideal para dejar tu moto impecable o prepararla para la venta",
+    ],
+  },
+];
+
+const confianzaItems = [
+  { icono: "home", linea1: "Pintura propia", linea2: "Taller Cantón" },
+  { icono: "sparkle", linea1: "Desarme técnico", linea2: "en Moto Box" },
+  { icono: "clock", linea1: "Valor exacto", linea2: "con turno en sede" },
+  { icono: "shield", linea1: "Atención directa", linea2: "solo particular" },
+];
+
+const pasos = [
+  {
+    numero: "01",
+    titulo: "Orientación aproximada por fotos",
+    detalle:
+      "Mandanos fotos del tanque, cachas o raspón por WhatsApp para darte una idea inicial aproximada.",
+  },
+  {
+    numero: "02",
+    titulo: "Revisión presencial en taller",
+    detalle:
+      "Con turno en Centenera 908 vemos la moto o las piezas en persona para confirmar el presupuesto exacto.",
+  },
+  {
+    numero: "03",
+    titulo: "Preparación y pintura",
+    detalle:
+      "Nivelamos plásticos/chapa, formulamos el color y aplicamos barniz de alta resistencia.",
+  },
+  {
+    numero: "04",
+    titulo: "Armado y entrega",
+    detalle:
+      "Montamos cada pieza con sus topes de goma y torque correcto, lista para salir a rodar.",
+  },
+];
+
+const faqs = [
+  {
+    pregunta: "¿Trabajan con compañías de seguros para reparar motos chocadas o caídas?",
+    respuesta:
+      "No, por el momento no trabajamos con compañías aseguradoras para motocicletas. Todos los trabajos de pintura de tanques, reparación de cachas y estética de motos se realizan de forma particular abonando directo el cliente.",
+  },
+  {
+    pregunta: "¿El valor que pasan por fotos de WhatsApp es definitivo?",
+    respuesta:
+      "Es únicamente aproximado y orientativo. Al revisar el tanque o los plásticos presencialmente en el taller verificamos el estado de anclajes, abolladuras y tipo de pintura (bicapa/tricapa) para confirmarte el precio preciso.",
+  },
+  {
+    pregunta: "¿Puedo llevar la moto armada o tengo que llevar las piezas sueltas?",
+    respuesta:
+      "Ambas opciones están disponibles. Al operar Moto Box y el sector de pintura de Taller Cantón en la misma dirección, podemos recibir la moto entera, desmontar con seguridad y volver a armar.",
+  },
+];
+
+const trabajos = [
+  {
+    servicio: "Benelli TNT 300 — Pintura",
+    descripcion: "Trabajo de pintura y terminación estética en el taller",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+    alt: "Trabajo de pintura en motocicleta en Moto Box y Taller Cantón",
+    reelUrl: "https://www.instagram.com/reel/DgKTxWRTifi/",
+    badge: "Ver Reel ↗",
+  },
+  {
+    servicio: "Aprilia RS 457 — Detalle",
+    descripcion: "Cuidado de carenados y mecánica en Moto Box",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/123_C.webp",
+    alt: "Terminación de motocicleta en Moto Box Hurlingham",
+    reelUrl: "https://www.instagram.com/reel/Df8ivwitAjB/",
+    badge: "Ver Reel ↗",
+  },
+  {
+    servicio: "Pintura Taller Cantón",
+    descripcion: "Experiencia en colorimetría aplicada a motocicletas",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+    alt: "Procesos de pintura en Taller Cantón Hurlingham",
+    reelUrl: redes.instagramReels,
+    badge: "Procesos ↗",
+  },
+  {
+    servicio: "Aprilia RS 457 — Moto Box",
+    descripcion: "Mantenimiento, estética y escapes en Hurlingham",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+    alt: "Motocicleta en Moto Box Hurlingham",
+    reelUrl: "https://www.instagram.com/reel/Df-7vjatlpm/",
+    badge: "Ver Reel ↗",
+  },
+];
+
+const marcas = [
+  "Honda",
+  "Yamaha",
+  "Suzuki",
+  "Kawasaki",
+  "Bajaj",
+  "Benelli",
+  "Aprilia",
+  "KTM",
+  "BMW",
+  "Royal Enfield",
+  "CFMoto",
+  "Voge",
+];
+
+const redesCards = [
+  {
+    titulo: "Inicio Moto Box",
+    descripcion:
+      "Volvé al portal principal de mecánica integral, escapes y diagnóstico.",
+    linkLabel: "Ir a Moto Box",
+    href: "/mecanica-de-motos/",
+    external: false,
+    icono: "moto" as const,
+  },
+  {
+    titulo: "Service y Mantenimiento",
+    descripcion:
+      "Aceite, filtros, regulación de válvulas, frenos y kit de transmisión.",
+    linkLabel: "Ver Service",
+    href: "/mecanica-de-motos/service-mantenimiento/",
+    external: false,
+    icono: "globe" as const,
+  },
+  {
+    titulo: "Scanner JDiag M400 Pro",
+    descripcion:
+      "Inyección electrónica, ABS, reset de service y chequeo pre-compra.",
+    linkLabel: "Ver Diagnóstico",
+    href: "/mecanica-de-motos/scanner-diagnostico-jdiag/",
+    external: false,
+    icono: "instagram" as const,
+  },
+  {
+    titulo: "WhatsApp Moto Box",
+    descripcion:
+      "Mandanos fotos para un estimado aproximado o coordiná turno presencial.",
+    linkLabel: `Escribir al ${redes.telefonoVisible}`,
+    href: redes.whatsapp,
+    external: true,
+    icono: "whatsapp" as const,
+    destacada: true,
+  },
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Pintura de Tanques, Cachas y Arreglos por Caída de Moto en Hurlingham",
+    url: `${SITE_URL}/mecanica-de-motos/chapa-pintura-estetica/`,
+    description:
+      "Pintura de tanques de moto, reparación de cachas y carenados y arreglos estéticos por caída de forma particular en Moto Box y Taller Cantón, Hurlingham.",
+    provider: {
+      "@type": "MotorcycleRepair",
+      name: "Moto Box — Taller Cantón",
+      telephone: "+54-11-2178-7278",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Centenera 908",
+        addressLocality: "Hurlingham",
+        addressRegion: "Buenos Aires",
+        addressCountry: "AR",
+      },
+    },
+    areaServed: [
+      "Hurlingham",
+      "Zona Oeste",
+      "Morón",
+      "El Palomar",
+      "Villa Tesei",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Moto Box",
+        item: `${SITE_URL}/mecanica-de-motos/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Pintura y Estética de Motos",
+        item: `${SITE_URL}/mecanica-de-motos/chapa-pintura-estetica/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<MotoBoxSubpageLayout
+  currentPath="/mecanica-de-motos/chapa-pintura-estetica/"
+  title="Pintura de Tanques, Cachas y Arreglos por Caída de Moto en Hurlingham | Moto Box"
+  description="Pintura de tanques de moto, reparación de cachas y plásticos y recuperación estética por caída en Hurlingham, Zona Oeste. Atención particular y precios orientativos."
+  seoSchema={seoSchema}
+  heroBadge="Moto Box + Taller Cantón • Atención Particular"
+  heroTitleLine1="PINTURA Y ESTÉTICA"
+  heroTitleHighlight="DE MOTOS"
+  heroVideoPoster="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg"
+  heroVideoSrc={motoVideo}
+  accesosHero={accesosHero}
+  heroDescription="Resolvemos pintura de tanques, reparación de cachas y daños por caída uniendo el desarme mecánico de Moto Box con la experiencia en pintura y colorimetría de Taller Cantón. Atención directa al cliente (sin seguros)."
+  heroPrimaryCtaHref={redes.whatsapp}
+  heroPrimaryCtaLabel="Pedir Estimado por WhatsApp"
+  serviciosHeadingPrefix="Pintura y"
+  serviciosHeadingHighlight="Estética de Motos"
+  servicios={servicios}
+  confianzaItems={confianzaItems}
+  preciosItems={PRECIOS_MOTO_PINTURA}
+  preciosSubtitle="Valores orientativos de pintura de tanques, cachas y pulido de motos."
+  preciosNotaExtra="Importante: Por ahora no tomamos motos con compañías de seguros; los trabajos estéticos y de pintura se abonan de forma particular."
+  pasosHeading="Orientación por fotos y presupuesto en taller"
+  pasosSubtitle="Las fotos nos permiten darte un estimado inicial; revisando la moto o las piezas en el taller confirmamos el valor exacto."
+  pasos={pasos}
+  faqs={faqs}
+  reelsHeading="Trabajos y Terminaciones"
+  reelsHint="Tocá una tarjeta para ver el Reel"
+  trabajos={trabajos}
+  seoKicker="Moto Box + Taller Cantón • Hurlingham"
+  seoTitle="Mecánica y pintura articuladas en la misma dirección"
+  seoParagraph="A diferencia de un taller mecánico que terceriza la estética afuera, en Centenera 908 resolvemos el desarme, la preparación, la igualación de color y el armado final de tu moto en un mismo equipo."
+  seoBullets={[
+    "Desarme y armado cuidadoso de tanque, bomba y carenados",
+    "Preparación de plásticos, igualación de tono y barniz con filtro UV",
+    "Modalidad particular directa con presupuesto confirmado en sede",
+  ]}
+  marcasLabel="Naked, sport, trail, custom y scooters multimarca"
+  marcas={marcas}
+  direccion={redes.direccion}
+  mapsUrl={redes.maps}
+  horariosCortos={redes.horariosCortos}
+  redesKicker="Secciones de Moto Box"
+  redesHeadingHighlight="Explorar"
+  redesSubtitle="Combiná la estética de tu moto con un service completo o escaneo electrónico JDiag."
+  redesCards={redesCards}
+  ctaId="turno"
+  ctaImage="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg"
+  ctaImageAlt="Pintura y estética de motocicletas en Moto Box y Taller Cantón"
+  ctaKicker="Moto Box • Atención Particular"
+  ctaTitlePrefix="Consultá por tu"
+  ctaTitleHighlight="MOTO"
+  ctaTagline='Orientación por fotos <span class="text-red-500 mx-1.5">•</span> Valor exacto presencial <span class="text-red-500 mx-1.5">•</span> Sin seguros'
+  whatsappHref={redes.whatsapp}
+  telefonoVisible={redes.telefonoVisible}
+/>

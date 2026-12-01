@@ -1,0 +1,525 @@
+---
+import "../styles/global.css";
+import { getWhatsAppUrl, PHONE_LABELS } from "../utils/whatsapp";
+import GoogleReviews from "../components/GoogleReviews.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  hideHeader?: boolean;
+  hideReviews?: boolean;
+  hideFooter?: boolean;
+}
+
+const {
+  title,
+  description = "Taller de chapa y pintura automotriz, atención de siniestros, estética vehicular y mecánica de motos (Moto Box) en Hurlingham, Zona Oeste.",
+  image = "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+  hideHeader = false,
+  hideReviews = false,
+  hideFooter = false,
+} = Astro.props;
+const GA_ID = "G-S1FXGSQRF4";
+
+const fullTitle =
+  title.toLowerCase().includes("taller cantón") ||
+  title.toLowerCase().includes("moto box")
+    ? title
+    : `${title} | Taller Cantón`;
+
+const canonicalURL = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.href;
+
+const whatsappGeneralUrl = getWhatsAppUrl("general");
+const whatsappMotoUrl = getWhatsAppUrl("mecanica");
+const whatsappTurnoUrl = getWhatsAppUrl("turno");
+
+const normalizePath = (p: string) =>
+  p.endsWith("/") && p.length > 1 ? p : p === "/" ? "/" : `${p}/`;
+const currentPath = normalizePath(Astro.url.pathname);
+
+const navItems = [
+  { label: "Inicio", href: "/" },
+  { label: "Chapa y Pintura", href: "/chapa-y-pintura/" },
+  { label: "Seguros", href: "/aseguradoras/" },
+  { label: "Moto Box", href: "/mecanica-de-motos/", badge: "Motos" },
+  { label: "Estética", href: "/terminacion-estetica/" },
+  { label: "Trabajos", href: "/trabajos/" },
+  { label: "Nosotros", href: "/nosotros/" },
+  { label: "Contacto", href: "/contacto/" },
+];
+---
+
+<!doctype html>
+<html lang="es-AR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- SEO Orgánico Primario -->
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- SEO Local (Hurlingham, Buenos Aires) -->
+    <meta name="geo.region" content="AR-B" />
+    <meta name="geo.placename" content="Hurlingham, Provincia de Buenos Aires" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Taller Cantón & Moto Box" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Krona+One&family=Space+Grotesk:wght@400;500;600;700&family=Syncopate:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Analytics 4 (Global) -->
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+    ></script>
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", GA_ID, {
+        send_page_view: true,
+      });
+    </script>
+
+    <!-- Sistema Integral de Tracking GA4 (WhatsApp, Precios, Redes, Teléfono, Maps, FAQs, Filtros, Scroll) -->
+    <script>
+      const sendGAEvent = (
+        eventName: string,
+        params: Record<string, unknown>,
+      ) => {
+        if (typeof (window as any).gtag === "function") {
+          (window as any).gtag("event", eventName, {
+            page_path: window.location.pathname,
+            page_title: document.title,
+            ...params,
+          });
+        }
+      };
+
+      // 1. Clics en enlaces (WhatsApp, Precios, Teléfono, Maps, Redes e Internos clave)
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        // Botones de filtro en /trabajos/
+        const filterBtn = target.closest<HTMLElement>(".filter-btn");
+        if (filterBtn && filterBtn.dataset.filter) {
+          sendGAEvent("portfolio_filter", {
+            filter_category: filterBtn.dataset.filter,
+          });
+          return;
+        }
+
+        // Selector interactivo de servicios en Home
+        const serviceSelector = target.closest<HTMLElement>(".service-selector");
+        if (serviceSelector && serviceSelector.dataset.title) {
+          sendGAEvent("service_preview_select", {
+            service_name: serviceSelector.dataset.title,
+          });
+          return;
+        }
+
+        const link = target.closest("a");
+        if (!link) return;
+
+        const href = link.getAttribute("href") || "";
+        const label = (
+          link.getAttribute("aria-label") ||
+          link.textContent ||
+          ""
+        )
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 100);
+
+        const sectionEl = link.closest<HTMLElement>(
+          "[data-track-section], section, header, footer, nav",
+        );
+        const location =
+          link.getAttribute("data-track-location") ||
+          sectionEl?.getAttribute("data-track-section") ||
+          sectionEl?.id ||
+          sectionEl?.tagName.toLowerCase() ||
+          "page";
+
+        // Consulta desde cuadro de precios orientativos
+        if (link.getAttribute("data-track-event") === "price_inquiry_click") {
+          const division = href.includes("5491121787278")
+            ? "motobox"
+            : "autos_taller";
+          sendGAEvent("price_inquiry_click", {
+            service_name: link.getAttribute("data-service-name") || label,
+            price_reference: link.getAttribute("data-price-ref") || "",
+            division,
+            cta_location: location,
+          });
+        }
+
+        // WhatsApp
+        if (/wa\.me|whatsapp\.com/i.test(href)) {
+          const division = href.includes("5491121787278")
+            ? "motobox"
+            : "autos_taller";
+          sendGAEvent("whatsapp_click", {
+            division,
+            cta_location: location,
+            link_text: label,
+            link_url: href,
+          });
+          sendGAEvent("contact_click", {
+            contact_type: "whatsapp",
+            division,
+            cta_location: location,
+            link_text: label,
+            link_url: href,
+          });
+          return;
+        }
+
+        // Google Maps
+        if (/maps\.google|google\.com\/maps|maps\.app\.goo\.gl/i.test(href)) {
+          sendGAEvent("contact_click", {
+            contact_type: "maps",
+            cta_location: location,
+            link_text: label,
+            link_url: href,
+          });
+          return;
+        }
+
+        // Llamada telefónica
+        if (href.startsWith("tel:")) {
+          const division = href.includes("21787278")
+            ? "motobox"
+            : "autos_taller";
+          sendGAEvent("contact_click", {
+            contact_type: "phone",
+            division,
+            cta_location: location,
+            link_text: label,
+            link_url: href,
+          });
+          return;
+        }
+
+        // Redes sociales (Instagram Reels / Perfiles / TikTok)
+        if (/instagram\.com|tiktok\.com/i.test(href)) {
+          const platform = href.includes("/reel")
+            ? "instagram_reel"
+            : href.includes("instagram.com")
+              ? "instagram_profile"
+              : "tiktok";
+          sendGAEvent("social_click", {
+            platform,
+            cta_location: location,
+            link_text: label,
+            link_url: href,
+          });
+          return;
+        }
+
+        // Navegación interna destacada (CTAs entre páginas / Moto Box subnav)
+        if (
+          link.hasAttribute("data-track-nav") ||
+          link.hasAttribute("data-track-cta")
+        ) {
+          sendGAEvent("internal_cta_click", {
+            destination_url: href,
+            cta_location: location,
+            link_text: label,
+          });
+        }
+      });
+
+      // 2. Apertura de preguntas frecuentes (<details>)
+      document.addEventListener(
+        "toggle",
+        (event) => {
+          const target = event.target;
+          if (target instanceof HTMLDetailsElement && target.open) {
+            const summary = target.querySelector("summary");
+            const question = (summary?.textContent || "")
+              .replace(/\s+/g, " ")
+              .replace(/\+$/, "")
+              .trim()
+              .slice(0, 120);
+            if (question) {
+              sendGAEvent("faq_open", {
+                question_text: question,
+              });
+            }
+          }
+        },
+        true,
+      );
+
+      // 3. Profundidad de lectura (50% y 85%)
+      const firedDepths = new Set<number>();
+      window.addEventListener(
+        "scroll",
+        () => {
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          if (docHeight <= 200) return;
+          const pct = Math.round((window.scrollY / docHeight) * 100);
+          for (const milestone of [50, 85]) {
+            if (pct >= milestone && !firedDepths.has(milestone)) {
+              firedDepths.add(milestone);
+              sendGAEvent("scroll_depth", { percent_scrolled: milestone });
+            }
+          }
+        },
+        { passive: true },
+      );
+    </script>
+
+    <slot name="head" />
+  </head>
+
+  <body class="bg-[#0a0a0c] text-[#f5f5f5] min-h-screen flex flex-col selection:bg-red-600 selection:text-white overflow-x-clip">
+    {!hideHeader && (
+      <>
+        <!-- TOP BAR DE UTILIDAD -->
+        <div
+          data-track-section="top_utility_bar"
+          class="fixed top-0 left-0 w-full z-50 bg-[#0e0e12] border-b border-neutral-800/80 text-[11px] text-neutral-400 h-8 hidden md:flex items-center"
+        >
+          <div class="max-w-7xl mx-auto px-6 w-full flex justify-between items-center">
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-2 text-neutral-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Atención con Turno Previo
+              </span>
+              <span class="text-neutral-700">|</span>
+              <span>Centenera 908, Hurlingham • Lun a Vie 9–18 / Sáb 9–13 hs</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a
+                href={whatsappGeneralUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="topbar_autos"
+                class="hover:text-red-400 transition-colors"
+              >
+                Autos: {PHONE_LABELS.taller}
+              </a>
+              <span class="text-neutral-700">•</span>
+              <a
+                href={whatsappMotoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="topbar_motos"
+                class="hover:text-white transition-colors"
+              >
+                Moto Box: {PHONE_LABELS.motobox}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HEADER PRINCIPAL DE TALLER CANTÓN -->
+        <header
+          id="site-header"
+          data-track-section="main_header"
+          class="fixed top-0 md:top-8 left-0 w-full z-50 transition-all duration-300 bg-[#0a0a0c]/92 backdrop-blur-md border-b border-white/10 py-3.5"
+        >
+          <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-4">
+            <!-- LOGO -->
+            <a
+              href="/"
+              class="font-headline text-base sm:text-lg tracking-wider text-white flex items-center gap-2 group shrink-0"
+            >
+              TALLER{" "}
+              <span class="text-red-600 group-hover:text-red-500 transition-colors">
+                CANTÓN
+              </span>
+              <span class="text-[9px] bg-red-600/10 text-red-500 border border-red-600/25 px-1.5 py-0.5 rounded tracking-widest hidden sm:inline-block">
+                Hurlingham
+              </span>
+            </a>
+
+            <!-- NAV DESKTOP -->
+            <nav
+              aria-label="Navegación principal"
+              class="hidden xl:flex items-center gap-5 text-[11px] uppercase tracking-wider font-medium text-neutral-300"
+            >
+              {navItems.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? currentPath === "/"
+                    : currentPath.startsWith(item.href);
+                return (
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    data-track-nav="desktop_header"
+                    class={`transition-colors relative py-1 flex items-center gap-1.5 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-red-600 after:transition-all ${
+                      isActive
+                        ? "text-white after:w-full"
+                        : "hover:text-white after:w-0 hover:after:w-full"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-200 border border-white/15 font-mono">
+                        {item.badge}
+                      </span>
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <!-- CTA DESKTOP -->
+            <div class="hidden xl:flex items-center gap-3 shrink-0">
+              <a
+                href={whatsappTurnoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="header_cta"
+                class="relative group overflow-hidden bg-red-600 hover:bg-red-500 text-white text-[11px] font-headline px-4 py-2.5 rounded-lg transition-all duration-300 tracking-wider flex items-center gap-2 shadow-lg shadow-red-600/20 active:scale-95"
+              >
+                <span>Solicitar Turno</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- BOTÓN MENÚ MÓVIL / TABLET -->
+            <button
+              id="menu-toggle"
+              class="xl:hidden text-white focus:outline-none p-2 relative w-10 h-10 flex flex-col justify-center items-center group shrink-0"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              <span class="w-6 h-0.5 bg-white mb-1.5 transition-transform duration-300 group-[.active]:rotate-45 group-[.active]:translate-y-2" />
+              <span class="w-6 h-0.5 bg-white mb-1.5 transition-opacity duration-300 group-[.active]:opacity-0" />
+              <span class="w-6 h-0.5 bg-white transition-transform duration-300 group-[.active]:-rotate-45 group-[.active]:-translate-y-2" />
+            </button>
+          </div>
+
+          <!-- MENÚ MÓVIL / TABLET DESPLEGABLE -->
+          <div
+            id="mobile-menu"
+            class="hidden xl:hidden absolute top-full left-0 w-full bg-[#0d0d11]/98 backdrop-blur-xl border-b border-neutral-800 px-6 py-6 flex flex-col gap-4 shadow-2xl transition-all duration-300 origin-top max-h-[82vh] overflow-y-auto"
+          >
+            <div class="flex flex-col gap-1.5 text-sm font-medium">
+              {navItems.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? currentPath === "/"
+                    : currentPath.startsWith(item.href);
+                return (
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    data-track-nav="mobile_header"
+                    class={`py-2.5 px-3 rounded-lg border-b border-neutral-900/80 flex justify-between items-center transition-colors ${
+                      isActive
+                        ? "bg-red-600/15 text-white font-semibold"
+                        : "text-neutral-300 hover:text-white hover:bg-white/5"
+                    }`}
+                  >
+                    <span class="flex items-center gap-2">
+                      {item.label}
+                      {item.badge && (
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-200 border border-white/15 font-mono uppercase">
+                          {item.badge}
+                        </span>
+                      )}
+                    </span>
+                    <span class="text-xs text-red-500">→</span>
+                  </a>
+                );
+              })}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              <a
+                href={whatsappTurnoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="mobile_menu_autos"
+                class="bg-red-600 hover:bg-red-500 text-white text-center text-[11px] font-headline py-3.5 px-4 rounded-lg tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-red-600/25"
+              >
+                <span>WHATSAPP AUTOS</span>
+                <span>↗</span>
+              </a>
+              <a
+                href={whatsappMotoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="mobile_menu_motos"
+                class="bg-[#1b1b22] hover:bg-neutral-800 border border-neutral-700 text-white font-bold text-center text-[11px] font-headline py-3.5 px-4 rounded-lg tracking-wider flex items-center justify-center gap-2"
+              >
+                <span>WHATSAPP MOTO BOX</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </header>
+      </>
+    )}
+
+    <!-- Contenido principal -->
+    <main class={`flex-grow ${hideHeader ? "" : "pt-16 md:pt-24"}`}>
+      <slot />
+      {!hideReviews && <GoogleReviews />}
+    </main>
+
+    {!hideFooter && <Footer />}
+    <WhatsAppFloat />
+
+    <!-- SCRIPT DEL MENÚ MÓVIL -->
+    <script>
+      const menuToggle = document.getElementById("menu-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuToggle?.addEventListener("click", () => {
+        const isActive = menuToggle.classList.toggle("active");
+        menuToggle.setAttribute("aria-expanded", String(isActive));
+        mobileMenu?.classList.toggle("hidden", !isActive);
+      });
+
+      const mobileLinks = mobileMenu?.querySelectorAll("a");
+      mobileLinks?.forEach((link) => {
+        link.addEventListener("click", () => {
+          menuToggle?.classList.remove("active");
+          menuToggle?.setAttribute("aria-expanded", "false");
+          mobileMenu?.classList.add("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>

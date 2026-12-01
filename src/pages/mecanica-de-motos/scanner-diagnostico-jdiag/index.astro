@@ -1,0 +1,481 @@
+---
+// src/pages/mecanica-de-motos/scanner-diagnostico-jdiag/index.astro
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import MotoBoxHeader from "../../../components/MotoBoxHeader.astro";
+import PreciosOrientativos from "../../../components/PreciosOrientativos.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../../utils/whatsapp";
+import { MOSTRAR_PRECIOS, PRECIOS_MOTO_SCANNER } from "../../../data/precios";
+
+const whatsappMecanica = getWhatsAppUrl("mecanica");
+const SITE_URL = "https://tallercanton.com.ar";
+
+const redes = {
+  instagram: "https://www.instagram.com/motoboxcanton/",
+  instagramReels: "https://www.instagram.com/motoboxcanton/reels/",
+  maps: "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  whatsapp: whatsappMecanica,
+  telefonoVisible: PHONE_LABELS.motobox,
+  direccion: "Centenera 908, Hurlingham, Buenos Aires",
+  horariosCortos: "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+};
+
+const modulosScanner = [
+  {
+    codigo: "MOD-01",
+    titulo: "Diagnóstico de Inyección Electrónica y ABS",
+    subtitulo: "Lectura precisa con Scan JDiag  antes de cambiar piezas",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar por escaneo de inyección / ABS con JDiag para mi moto:",
+    ),
+    ctaLabel: "Pedir Escaneo",
+    puntos: [
+      "Lectura de códigos de falla (DTC) activos e históricos en ECU y ABS",
+      "Parámetros en tiempo real de TPS, sonda lambda, MAP, temperatura y RPM",
+      "Prueba activa de inyectores, bomba de combustible, electroventilador y bobinas",
+      "Diagnóstico técnico para no gastar en sensores por descarte",
+    ],
+  },
+  {
+    codigo: "MOD-02",
+    titulo: "Reset de Luz de Service y Adaptaciones ECU",
+    subtitulo: "Puesta a cero de avisos y reaprendizaje de parámetros",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Necesito resetear la luz de service / revisar testigos en mi moto:",
+    ),
+    ctaLabel: "Consultar Reset",
+    puntos: [
+      "Apagado y reprogramación del intervalo de mantenimiento en tablero",
+      "Borrado de códigos almacenados una vez corregida la causa raíz",
+      "Reset de valores adaptativos tras limpieza de cuerpo de mariposa",
+      "Verificación final en marcha de parámetros estabilizados",
+    ],
+  },
+  {
+    codigo: "MOD-03",
+    titulo: "Chequeo Pre-Compra de Moto Usada",
+    subtitulo: "Comprá con respaldo electrónico y mecánico real",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero coordinar un chequeo pre-compra en el taller para una moto usada:",
+    ),
+    ctaLabel: "Agendar Pre-Compra",
+    puntos: [
+      "Escaneo de ECU y ABS para detectar fallas ocultas o desconectadas",
+      "Test electrónico de salud de batería, arranque y carga del alternador",
+      "Inspección física de cuadro, barrales, frenos, transmisión y posibles caídas",
+      "Devolución clara en el momento para decidir con tranquilidad",
+    ],
+  },
+  {
+    codigo: "MOD-04",
+    titulo: "Test de Batería, Arranque y Carga",
+    subtitulo: "Regulador de voltaje, estator y consumos en reposo",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Mi moto tiene problemas de batería / carga / arranque y quiero revisarla:",
+    ),
+    ctaLabel: "Revisar Sistema Eléctrico",
+    puntos: [
+      "Análisis de estado de vida útil (SOH) y carga real (SOC) de batería",
+      "Medición de tensión del regulador/rectificador a distintas RPM",
+      "Detección de fugas de corriente por alarmas o accesorios mal conectados",
+      "Reparación eléctrica y mecánica directa en nuestro taller",
+    ],
+  },
+];
+
+const sintomasFrecuentes = [
+  "Testigo Check Engine / FI encendido o parpadeando",
+  "Luz de ABS fija en el tablero",
+  "Ralentí inestable, tirones en baja o paradas en caliente",
+  "Consumo elevado de combustible u olor excesivo en escape",
+  "Arranque pesado o batería que se descarga de un día para otro",
+  "Revisión previa antes de señar una moto usada",
+];
+
+const faqs = [
+  {
+    pregunta: "¿El escaneo borra la luz de falla para siempre?",
+    respuesta:
+      "Borrar el código sin resolver el origen solo apaga la luz temporalmente. Con el JDiag  leemos el código y los parámetros en vivo para identificar la causa real; si requiere reparación adicional, te pasamos el presupuesto exacto en el taller antes de intervenir.",
+  },
+  {
+    pregunta: "¿Cómo funciona el chequeo pre-compra de una moto?",
+    respuesta:
+      "Coordinamos turno en Centenera 908 para que te acerques con el vendedor. En aproximadamente 40–60 minutos escaneamos los módulos compatibles, medimos carga eléctrica y revisamos chasis, frenos, motor y estética.",
+  },
+  {
+    pregunta: "¿Qué marcas soporta el Scanner JDiag ?",
+    respuesta:
+      "Cuenta con conectores específicos multimarca (OBD2, Euro 5, Honda, Yamaha, Kawasaki, Suzuki, KTM, Bajaj, Benelli, BMW, Royal Enfield, CFMoto, Voge, Kymco, SYM y más).",
+  },
+];
+
+const marcas = [
+  "Honda",
+  "Yamaha",
+  "Suzuki",
+  "Kawasaki",
+  "Bajaj",
+  "Benelli",
+  "Aprilia",
+  "KTM",
+  "BMW",
+  "Ducati",
+  "Triumph",
+  "Royal Enfield",
+  "CFMoto",
+  "Voge",
+  "Kymco",
+  "SYM",
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Escaneo de Motos e Inyección Electrónica con JDiag  en Hurlingham",
+    url: `${SITE_URL}/mecanica-de-motos/scanner-diagnostico-jdiag/`,
+    description:
+      "Escaneo computarizado de motos en Hurlingham y Zona Oeste: diagnóstico de inyección electrónica y ABS, reset de luz de service y chequeo pre-compra con JDiag.",
+    provider: {
+      "@type": "MotorcycleRepair",
+      name: "Moto Box — Taller Cantón",
+      telephone: "+54-11-2178-7278",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Centenera 908",
+        addressLocality: "Hurlingham",
+        addressRegion: "Buenos Aires",
+        addressCountry: "AR",
+      },
+    },
+    areaServed: ["Hurlingham", "Zona Oeste", "Morón", "Castelar", "Ituzaingó"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Moto Box",
+        item: `${SITE_URL}/mecanica-de-motos/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Scanner JDiag ",
+        item: `${SITE_URL}/mecanica-de-motos/scanner-diagnostico-jdiag/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Escaneo de Motos e Inyección Electrónica en Hurlingham | Moto Box"
+  description="Diagnóstico computarizado de motos con Scanner JDiag en Hurlingham, Zona Oeste: inyección electrónica, ABS, reset de service y chequeo pre-compra. Precios orientativos."
+  image="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg"
+  hideHeader={true}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+  <div class="bg-[#0a0a0c] text-white min-h-screen overflow-x-clip">
+    <MotoBoxHeader
+      currentPath="/mecanica-de-motos/scanner-diagnostico-jdiag/"
+      ctaLabel="Pedir Escaneo"
+      ctaHref={redes.whatsapp}
+    />
+
+    <!-- 1. HERO UNIFICADO -->
+    <section
+      data-track-section="moto_scanner_hero"
+      class="relative py-18 md:py-22 overflow-hidden border-b border-neutral-800/90 bg-gradient-to-b from-[#131216] via-[#0c0c10] to-[#0a0a0c] bg-tech-grid"
+    >
+      <div class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-red-600/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/35 text-red-400 font-emblem text-[10px] uppercase tracking-widest">
+            Moto Box • Diagnóstico Computarizado en Hurlingham
+          </span>
+
+          <h1 class="font-headline font-bold uppercase text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white">
+            SCANNER JDIAG <br />
+            <span class="text-red-600">PRO MOTOS</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            Detectamos con exactitud fallas de inyección electrónica, sensores,
+            ABS y sistema de carga. También realizamos reset de service y{" "}
+            <strong class="text-white">
+              chequeos integrales antes de comprar una moto usada
+            </strong>{" "}
+            en Centenera 908, Hurlingham.
+          </p>
+
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <a
+              href={redes.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="moto_scanner_hero_wa"
+              class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+            >
+              <span>Solicitar Escaneo ({redes.telefonoVisible})</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            {MOSTRAR_PRECIOS && (
+              <a
+                href="#precios"
+                data-track-cta="moto_scanner_hero_prices"
+                class="inline-flex items-center gap-2 bg-[#141419] hover:bg-[#1c1c23] border border-neutral-700 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+              >
+                <span>Precios orientativos</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-neutral-800 bg-[#121217] shadow-2xl">
+            <img
+              src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg"
+              alt="Diagnóstico y escaneo de motos con JDiag en Hurlingham"
+              class="w-full h-64 object-cover"
+            />
+            <div class="p-5 space-y-2 border-t border-neutral-800">
+              <p class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+                Datos reales antes de desarmar
+              </p>
+              <p class="text-xs text-neutral-300 leading-relaxed">
+                Evitá cambiar bobinas, sensores o bombas por prueba y error:
+                medimos parámetros en vivo con la moto en el taller.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SÍNTOMAS Y ALERTAS -->
+    <section class="py-14 bg-[#0d0d11] border-b border-neutral-800/80">
+      <div class="max-w-7xl mx-auto px-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="font-headline font-bold uppercase text-lg sm:text-2xl text-white">
+            ¿Cuándo conviene <span class="text-red-600">escanear tu moto</span>?
+          </h2>
+          <span class="text-xs text-neutral-400">
+            Consultanos con marca, modelo y año
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {sintomasFrecuentes.map((sintoma) => (
+            <div class="rounded-xl p-4 bg-[#121217] border border-neutral-800 flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+              <span class="text-xs sm:text-sm text-neutral-200 leading-snug">
+                {sintoma}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MÓDULOS DE ESCANEO -->
+    <section
+      id="modulos-jdiag"
+      data-track-section="moto_scanner_modules"
+      class="scroll-mt-20 py-18 md:py-20 bg-[#0a0a0c] border-b border-neutral-800/80"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-800 pb-5">
+          <div>
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Cobertura Técnica
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white mt-1">
+              Módulos de <span class="text-red-600">Diagnóstico</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Atención presencial con turno coordinado en Centenera 908,
+            Hurlingham.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {modulosScanner.map((mod) => (
+            <article class="card-industrial rounded-2xl p-6 sm:p-8 bg-[#121217] border-neutral-800 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-red-600/15 text-red-400 border border-red-600/30">
+                    {mod.codigo}
+                  </span>
+                  <span class="text-[11px] font-mono uppercase text-neutral-400">
+                    JDiag PRO MOTOS
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-headline font-bold uppercase text-xl text-white">
+                    {mod.titulo}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+                    {mod.subtitulo}
+                  </p>
+                </div>
+
+                <ul class="space-y-2 text-xs sm:text-sm text-neutral-200">
+                  {mod.puntos.map((punto) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-red-500 font-bold mt-0.5">▪</span>
+                      <span>{punto}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <a
+                  href={mod.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location={`moto_scanner_${mod.codigo}`}
+                  class="inline-flex items-center gap-2 bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/45 font-headline font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors"
+                >
+                  <span>{mod.ctaLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[#121217] border border-neutral-800 space-y-3">
+          <p class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+            Conectores y protocolos multimarca compatibles
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {marcas.map((marca) => (
+              <span class="px-3 py-1 rounded-md bg-black/60 border border-neutral-800 text-xs text-neutral-200">
+                {marca}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRECIOS ORIENTATIVOS SCANNER -->
+    <PreciosOrientativos
+      id="precios"
+      kicker="Aranceles de Diagnóstico"
+      tituloPrefix="Precios"
+      tituloHighlight="Orientativos"
+      subtitulo="Valores de referencia para escaneo electrónico, reset y chequeo pre-compra."
+      items={PRECIOS_MOTO_SCANNER}
+    />
+
+    <!-- 5. FAQS -->
+    <section
+      data-track-section="moto_scanner_faqs"
+      class="py-18 bg-[#0d0d11] border-b border-neutral-800/80"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Dudas Frecuentes
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Preguntas sobre{" "}
+            <span class="text-red-600">Escaneo y Pre-Compra</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#131319] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NAVEGACIÓN INTERNA -->
+    <section class="py-16 bg-[#0a0a0c]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a
+            href="/mecanica-de-motos/"
+            data-track-cta="scanner_to_hub"
+            class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600 transition-colors"
+          >
+            <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+              Inicio Moto Box
+            </span>
+            <span class="font-headline font-bold uppercase text-base text-white block mt-1">
+              Mecánica de Motos →
+            </span>
+          </a>
+          <a
+            href="/mecanica-de-motos/service-mantenimiento/"
+            data-track-cta="scanner_to_service"
+            class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600 transition-colors"
+          >
+            <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+              Mantenimiento
+            </span>
+            <span class="font-headline font-bold uppercase text-base text-white block mt-1">
+              Service y Mantenimiento →
+            </span>
+          </a>
+          <a
+            href="/mecanica-de-motos/chapa-pintura-estetica/"
+            data-track-cta="scanner_to_pintura_moto"
+            class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600 transition-colors"
+          >
+            <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+              Atención Particular
+            </span>
+            <span class="font-headline font-bold uppercase text-base text-white block mt-1">
+              Pintura de Tanques y Caídas →
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

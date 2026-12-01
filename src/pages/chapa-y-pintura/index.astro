@@ -1,0 +1,405 @@
+---
+// src/pages/chapa-y-pintura/index.astro
+import ServicePageLayout from "../../layouts/ServicePageLayout.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../utils/whatsapp";
+import { PRECIOS_AUTOS_CHAPA } from "../../data/precios";
+
+const whatsappChapa = getWhatsAppUrl("chapa");
+const SITE_URL = "https://tallercanton.com.ar";
+
+const redes = {
+  instagram: "https://www.instagram.com/canton_carroceria_pintura/",
+  instagramReels: "https://www.instagram.com/canton_carroceria_pintura/reels/",
+  tiktok: "https://www.tiktok.com/@tallercanton",
+  maps: "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  motoBox: "/mecanica-de-motos/",
+  whatsapp: whatsappChapa,
+  telefonoVisible: PHONE_LABELS.taller,
+  direccion: "Centenera 908, Hurlingham, Buenos Aires",
+  horariosCortos: "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+};
+
+const accesosHero = [
+  { label: "Chapa y Desabollado", href: "#servicio-chapa" },
+  { label: "Pintura Match Color", href: "#servicio-pintura" },
+  { label: "Precios Orientativos", href: "#precios" },
+  { label: "Seguros (Autos)", href: "#servicio-seguros" },
+];
+
+const servicios = [
+  {
+    id: "servicio-chapa",
+    titulo: "Chapa y Desabollado",
+    subtitulo: "Corrección artesanal de carrocería y estructura",
+    icono: "hammer",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+    video:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/amarok.mp4",
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "chapa",
+      "Hola Taller Cantón! Quiero consultar un estimado por Chapa y Desabollado para mi auto.",
+    ),
+    ctaLabel: "Consultar Chapa",
+    items: [
+      "Reparación de golpes, abolladuras y bollos de estacionamiento",
+      "Escuadre y alineación de puertas, capot, baúl y guardabarros",
+      "Reemplazo y ajuste de paneles y paragolpes plásticos",
+      "Sacabollos artesanal y recuperación de nervaduras",
+      "Restitución de simetría y luces originales de fábrica",
+    ],
+  },
+  {
+    id: "servicio-pintura",
+    titulo: "Pintura y Match Color",
+    subtitulo: "Colorimetría exacta y terminación de alto brillo",
+    icono: "spray",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+    video:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/7493835-uhd_4096_2160_25fps.mp4",
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "chapa",
+      "Hola Taller Cantón! Quiero consultar por Pintura y Match Color para mi auto.",
+    ),
+    ctaLabel: "Consultar Pintura",
+    items: [
+      "Igualación exacta del código de color original (Match Color)",
+      "Preparación minuciosa: lijado técnico, nivelación y primer",
+      "Pintura parcial por paño, difuminado o repintado integral",
+      "Barnices bicapa/tricapa de alto brillo con protección UV",
+      "Garantía escrita en terminación y materiales utilizados",
+    ],
+  },
+  {
+    id: "servicio-seguros",
+    titulo: "Siniestros y Seguros (Autos)",
+    subtitulo: "Presupuestos formales y reparación por choque en automóviles",
+    icono: "shield",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdaj3.webp",
+    video:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/amarok.mp4",
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "seguros",
+      "Hola Taller Cantón! Quiero consultar por presupuesto y reparación de siniestro / seguro para mi auto.",
+    ),
+    ctaLabel: "Consultar por Seguro",
+    items: [
+      "Presupuestos detallados para reclamos de terceros y aseguradoras",
+      "Atención de pólizas Todo Riesgo (franquicia) y daños parciales en autos",
+      "Reparación de choques leves, medianos y estructurales",
+      "Orientación aproximada por fotos y presupuesto definitivo presencial",
+      "Registro fotográfico completo del antes y después",
+    ],
+  },
+  {
+    id: "servicio-estetica",
+    titulo: "Pulido y Terminación Estética",
+    subtitulo: "Corrección de laca, abrillantado y ópticas",
+    icono: "sparkle",
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdasdad.webp",
+    video:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/7493835-uhd_4096_2160_25fps.mp4",
+    mediaClass: "opacity-65",
+    ctaHref: getWhatsAppUrl(
+      "estetica",
+      "Hola Taller Cantón! Quiero consultar por Pulido y Terminación Estética para mi auto.",
+    ),
+    ctaLabel: "Consultar Estética",
+    items: [
+      "Pulido técnico, abrillantado y corrección de micro-rayas",
+      "Eliminación de marcas de lavado (swirls) y roces superficiales",
+      "Sellado protector para conservar el brillo de la pintura",
+      "Restauración y pulido de ópticas amarillentas u opacas",
+      "Control estético integral previo a cada entrega",
+    ],
+  },
+];
+
+const confianzaItems = [
+  { icono: "shield", linea1: "Garantía escrita", linea2: "en terminación" },
+  { icono: "doc", linea1: "Presupuestos", linea2: "seguros de autos" },
+  { icono: "clock", linea1: "Revisión exacta", linea2: "con turno previo" },
+  { icono: "sparkle", linea1: "Match Color", linea2: "tono original OEM" },
+];
+
+const pasos = [
+  {
+    numero: "01",
+    titulo: "Orientación aproximada por fotos",
+    detalle:
+      "Mandanos 3 fotos de día por WhatsApp (general, diagonal y cerca) con el modelo para darte un valor orientativo inicial.",
+  },
+  {
+    numero: "02",
+    titulo: "Presupuesto preciso en el taller",
+    detalle:
+      "Coordinamos un turno breve en Centenera 908 para ver el vehículo en persona y confirmar el presupuesto exacto sin sorpresas.",
+  },
+  {
+    numero: "03",
+    titulo: "Chapa, base y Match Color",
+    detalle:
+      "Desabollamos, nivelamos la superficie, formulamos el código de color original y aplicamos pintura y barniz de alta resistencia.",
+  },
+  {
+    numero: "04",
+    titulo: "Pulido y control de entrega",
+    detalle:
+      "Verificamos encuadres entre paneles, textura y brillo final antes de coordinar el retiro de tu auto.",
+  },
+];
+
+const faqs = [
+  {
+    pregunta: "¿El presupuesto por fotos de WhatsApp es el precio final?",
+    respuesta:
+      "No, la cotización por fotos es siempre aproximada y orientativa, ya que en imagen no siempre se aprecia la profundidad del golpe, el estado previo de la laca o los soportes internos. Con turno o acercándote con el vehículo al taller definimos el presupuesto preciso.",
+  },
+  {
+    pregunta: "¿Se nota diferencia de color al pintar solo un paño o paragolpes?",
+    respuesta:
+      "Trabajamos con sistema de colorimetría Match Color según código de fábrica y aplicamos difuminado técnico cuando el tono perlado, bicapa o tricapa lo requiere para lograr integración visual con los paneles vecinos.",
+  },
+  {
+    pregunta: "¿Hacen presupuestos para compañías de seguros?",
+    respuesta:
+      "Sí, confeccionamos presupuestos técnicos para automóviles (reclamos de terceros y pólizas Todo Riesgo con franquicia) previa inspección presencial del vehículo.",
+  },
+  {
+    pregunta: "¿Cuánto demora un trabajo de chapa y pintura?",
+    respuesta:
+      "Un paragolpes o 1–2 paños suele resolverse en pocos días hábiles con turno coordinado. En choques de mayor magnitud fijamos el plazo real al revisar el vehículo y los repuestos en el taller.",
+  },
+];
+
+const trabajos = [
+  {
+    servicio: "Reparación y Desabollado",
+    descripcion: "Etapa 01 — Recuperación de chapa y líneas de carrocería",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+    alt: "Reparación y desabollado de carrocería en Taller Cantón Hurlingham",
+    reelUrl: redes.instagramReels,
+    badge: "Etapa 01 ↗",
+  },
+  {
+    servicio: "Preparación y Base",
+    descripcion: "Etapa 02 — Nivelación, lijado técnico y fondo protector",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdaj3.webp",
+    alt: "Preparación de superficie y base para pintura automotriz en Zona Oeste",
+    reelUrl: redes.instagramReels,
+    badge: "Etapa 02 ↗",
+  },
+  {
+    servicio: "Pintura Match Color",
+    descripcion: "Etapa 03 — Igualación de color original y barniz alto brillo",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+    alt: "Pintura automotriz con igualación de color original en Hurlingham",
+    reelUrl: redes.instagramReels,
+    badge: "Etapa 03 ↗",
+  },
+  {
+    servicio: "Terminación y Entrega",
+    descripcion: "Etapa 04 — Pulido fino y control final de paneles",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdasdad.webp",
+    alt: "Trabajos terminados de chapa y pintura en Taller Cantón Hurlingham",
+    reelUrl: redes.instagramReels,
+    badge: "Ver Reels ↗",
+  },
+];
+
+const marcasAutos = [
+  "Volkswagen",
+  "Ford",
+  "Chevrolet",
+  "Toyota",
+  "Peugeot",
+  "Renault",
+  "Fiat",
+  "Honda",
+  "Nissan",
+  "Citroën",
+  "Jeep",
+  "BMW",
+  "Audi",
+  "Mercedes-Benz",
+];
+
+const redesCards = [
+  {
+    titulo: "Instagram Autos",
+    descripcion:
+      "Antes y después de choques, igualación Match Color y entregas semanales.",
+    linkLabel: "Ver @canton_carroceria_pintura",
+    href: redes.instagram,
+    external: true,
+    icono: "instagram" as const,
+  },
+  {
+    titulo: "Seguros y Siniestros",
+    descripcion:
+      "Cómo armamos presupuestos formales para terceros y franquicias de automóviles.",
+    linkLabel: "Ir a Siniestros y Seguros",
+    href: "/aseguradoras/",
+    external: false,
+    icono: "globe" as const,
+  },
+  {
+    titulo: "División Moto Box",
+    descripcion:
+      "Mecánica integral de motos, scanner JDiag M400 Pro y pintura particular.",
+    linkLabel: "Ir a Moto Box",
+    href: redes.motoBox,
+    external: false,
+    icono: "moto" as const,
+  },
+  {
+    titulo: "WhatsApp Directo",
+    descripcion:
+      "Mandanos fotos para un estimado aproximado o coordiná turno presencial.",
+    linkLabel: `Escribir al ${redes.telefonoVisible}`,
+    href: redes.whatsapp,
+    external: true,
+    icono: "whatsapp" as const,
+    destacada: true,
+  },
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoBodyShop",
+    name: "Taller Cantón — Chapa y Pintura en Hurlingham",
+    url: `${SITE_URL}/chapa-y-pintura/`,
+    description:
+      "Taller de chapa y pintura automotriz en Hurlingham, Zona Oeste. Desabollado artesanal, pintura Match Color, pulido y presupuestos para seguros de automóviles.",
+    telephone: "+54-11-3341-9375",
+    priceRange: "$$",
+    hasMap: redes.maps,
+    image:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Centenera 908",
+      addressLocality: "Hurlingham",
+      addressRegion: "Buenos Aires",
+      addressCountry: "AR",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday"],
+        opens: "09:00",
+        closes: "13:00",
+      },
+    ],
+    areaServed: [
+      "Hurlingham",
+      "Villa Tesei",
+      "William Morris",
+      "El Palomar",
+      "Morón",
+      "Castelar",
+      "Ituzaingó",
+      "Zona Oeste",
+    ],
+    sameAs: [redes.instagram, redes.tiktok],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Chapa y Pintura",
+        item: `${SITE_URL}/chapa-y-pintura/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<ServicePageLayout
+  title="Taller de Chapa y Pintura en Hurlingham, Zona Oeste | Taller Cantón"
+  description="Taller de chapa y pintura en Hurlingham: reparación de choques, desabollado artesanal, pintura Match Color y presupuestos para seguros de autos. Consultá precios orientativos."
+  seoSchema={seoSchema}
+  scrollOffset={110}
+  heroBadge="Carrocería y Pintura Automotriz • Hurlingham"
+  heroTitleLine1="CHAPA Y"
+  heroTitleHighlight="PINTURA"
+  heroVideoPoster="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg"
+  heroVideoSrc="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/amarok.mp4"
+  accesosHero={accesosHero}
+  heroDescription="Recuperamos la línea original y el tono exacto de fábrica de tu auto en Hurlingham, Zona Oeste. Estimación inicial por fotos en WhatsApp y presupuesto preciso con revisión presencial en el taller."
+  heroPrimaryCtaHref={redes.whatsapp}
+  heroPrimaryCtaLabel="Pedir Estimado por WhatsApp"
+  serviciosHeadingPrefix="Servicios de"
+  serviciosHeadingHighlight="Carrocería y Pintura"
+  servicios={servicios}
+  confianzaItems={confianzaItems}
+  preciosItems={PRECIOS_AUTOS_CHAPA}
+  preciosSubtitle="Valores orientativos por paño, paragolpes y desabollado en automóviles."
+  secondaryBanner={{
+    kicker: "Siniestros y Aseguradoras (Automóviles)",
+    titulo: "¿Tu auto tuvo un choque o necesitás presupuesto para el seguro?",
+    descripcion:
+      "Confeccionamos presupuestos detallados para reclamos de terceros y pólizas con franquicia previa evaluación presencial del vehículo.",
+    ctaLabel: "Ver guía de Siniestros y Seguros",
+    ctaHref: "/aseguradoras/",
+  }}
+  pasosHeading="Estimación aproximada y presupuesto presencial"
+  pasosSubtitle="Por fotos te damos una referencia rápida; viendo el vehículo con turno en el taller te confirmamos el valor exacto."
+  pasos={pasos}
+  faqs={faqs}
+  reelsHeading="Etapas de Nuestro Proceso"
+  reelsHint="Tocá una etapa para ver en Instagram"
+  trabajos={trabajos}
+  seoKicker="Taller Cantón • Centenera 908, Hurlingham"
+  seoTitle="Terminación de fábrica en autos nacionales e importados"
+  seoParagraph="Combinamos desabollado artesanal, preparación rigurosa de superficies y colorimetría Match Color para que cada reparación recupere simetría, textura y brillo duradero."
+  seoBullets={[
+    "Orientación aproximada por fotos y presupuesto definitivo presencial",
+    "Presupuestos técnicos para particulares y seguros de automóviles",
+    "Garantía escrita en materiales de pintura y mano de obra",
+  ]}
+  marcasLabel="Atención multimarca (autos, SUVs y pick-ups)"
+  marcas={marcasAutos}
+  direccion={redes.direccion}
+  mapsUrl={redes.maps}
+  horariosCortos={redes.horariosCortos}
+  redesKicker="Comunidad y Divisiones"
+  redesHeadingHighlight="Accesos"
+  redesSubtitle="Revisá nuestras entregas semanales, la guía de seguros de autos o nuestra división de motos."
+  redesCards={redesCards}
+  ctaId="presupuesto"
+  ctaImage="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg"
+  ctaImageAlt="Taller de chapa y pintura Taller Cantón en Hurlingham"
+  ctaKicker="Taller Cantón • Chapa y Pintura"
+  ctaTitlePrefix="Coordiná tu"
+  ctaTitleHighlight="PRESUPUESTO"
+  ctaTagline='Orientación por fotos <span class="text-red-500 mx-1.5">•</span> Revisión exacta con turno <span class="text-red-500 mx-1.5">•</span> Garantía escrita'
+  whatsappHref={redes.whatsapp}
+  telefonoVisible={redes.telefonoVisible}
+/>

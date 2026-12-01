@@ -1,0 +1,305 @@
+---
+// src/pages/trabajos/index.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWhatsAppUrl } from "../../utils/whatsapp";
+
+const whatsappAutos = getWhatsAppUrl("chapa");
+const whatsappMotos = getWhatsAppUrl("mecanica");
+const igTaller = "https://www.instagram.com/canton_carroceria_pintura/reels/";
+const igMotoBox = "https://www.instagram.com/motoboxcanton/reels/";
+
+const trabajos = [
+  {
+    categoria: "chapa",
+    etiqueta: "Chapa y Pintura",
+    titulo: "Reparación y Pintura en Camioneta",
+    descripcion:
+      "Trabajo integral de carrocería, nivelación de paneles e igualación de color Match Color.",
+    tipo: "video" as const,
+    poster:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/amarok.mp4",
+    alt: "Proceso de trabajo de chapa y pintura sobre camioneta en Taller Cantón",
+    reelUrl: igTaller,
+  },
+  {
+    categoria: "motos",
+    etiqueta: "Moto Box · Performance",
+    titulo: "Aprilia RS 457 — Full System y Service",
+    descripcion:
+      "Instalación de escape completo, pares de apriete con torquímetro y control general.",
+    tipo: "imagen" as const,
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+    alt: "Aprilia RS 457 en Moto Box Hurlingham",
+    reelUrl: "https://www.instagram.com/reel/Df-7vjatlpm/",
+  },
+  {
+    categoria: "motos",
+    etiqueta: "Moto Box · Pintura",
+    titulo: "Benelli TNT 300 — Pintura y Estética",
+    descripcion:
+      "Recuperación estética y pintura particular de piezas con respaldo de Taller Cantón.",
+    tipo: "imagen" as const,
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+    alt: "Trabajo de pintura y service de motocicleta en Moto Box",
+    reelUrl: "https://www.instagram.com/reel/DgKTxWRTifi/",
+  },
+  {
+    categoria: "chapa",
+    etiqueta: "Pintura Match Color",
+    titulo: "Preparación de Pintura y Colorimetría",
+    descripcion:
+      "Preparación minuciosa de base, enmascarado técnico y barniz de alto brillo con protección UV.",
+    tipo: "imagen" as const,
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+    alt: "Preparación y pintura automotriz en Taller Cantón Hurlingham",
+    reelUrl: igTaller,
+  },
+  {
+    categoria: "motos",
+    etiqueta: "Moto Box · JDiag",
+    titulo: "Diagnóstico Electrónico y Mantenimiento",
+    descripcion:
+      "Service preventivo por kilometraje, transmisión, fluidos y lectura de ECU con JDiag M400 Pro.",
+    tipo: "imagen" as const,
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg",
+    alt: "Mantenimiento preventivo de motocicleta en Hurlingham",
+    reelUrl: "https://www.instagram.com/reel/Df8ivwitAjB/",
+  },
+  {
+    categoria: "estetica",
+    etiqueta: "Terminación y Estética",
+    titulo: "Corrección de Laca, Pulido y Brillo",
+    descripcion:
+      "Eliminación de micro-rayas superficiales, realce de color y control final antes de la entrega.",
+    tipo: "imagen" as const,
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdasdad.webp",
+    alt: "Terminación estética y brillo de pintura en Taller Cantón",
+    reelUrl: igTaller,
+  },
+];
+
+const filtros = [
+  { id: "todos", label: "Todos", count: trabajos.length },
+  {
+    id: "chapa",
+    label: "Chapa y Pintura",
+    count: trabajos.filter((t) => t.categoria === "chapa").length,
+  },
+  {
+    id: "motos",
+    label: "Moto Box",
+    count: trabajos.filter((t) => t.categoria === "motos").length,
+  },
+  {
+    id: "estetica",
+    label: "Estética",
+    count: trabajos.filter((t) => t.categoria === "estetica").length,
+  },
+];
+---
+
+<BaseLayout
+  title="Trabajos de Chapa, Pintura y Motos en Hurlingham | Taller Cantón"
+  description="Galería de trabajos reales de chapa y pintura automotriz, pulido estético y mecánica de motos Moto Box en Hurlingham, Zona Oeste. Antes y después en video."
+>
+  <section class="py-16 md:py-22 bg-gradient-to-b from-[#131317] via-[#0d0d10] to-[#0a0a0a] border-b border-neutral-800/90 bg-tech-grid">
+    <div class="max-w-7xl mx-auto px-6 space-y-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/35 text-red-400 text-[10px] font-emblem uppercase tracking-widest">
+        <span class="w-2 h-2 rounded-full bg-red-500"></span>
+        <span>Portfolio Real • Hurlingham</span>
+      </div>
+
+      <h1 class="font-headline font-bold uppercase text-3xl sm:text-5xl text-white">
+        Trabajos <span class="text-red-600">Realizados</span>
+      </h1>
+
+      <p class="font-tech text-neutral-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+        Procesos reales de carrocería, pintura automotriz, mecánica integral de
+        motos y terminación estética ejecutados en Centenera 908, Hurlingham.
+      </p>
+
+      <!-- Filtros por especialidad -->
+      <div
+        role="tablist"
+        aria-label="Filtrar trabajos por especialidad"
+        class="pt-3 flex flex-wrap gap-2.5"
+      >
+        {filtros.map((filtro, idx) => (
+          <button
+            type="button"
+            data-filter={filtro.id}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class={`filter-btn cursor-pointer px-4 py-2.5 rounded-xl text-xs font-headline uppercase tracking-wider border transition-all flex items-center gap-2 ${
+              idx === 0
+                ? "bg-red-600 border-red-600 text-white shadow-lg shadow-red-600/20"
+                : "bg-[#121216] border-neutral-800 text-neutral-300 hover:border-red-600/60 hover:text-white"
+            }`}
+          >
+            <span>{filtro.label}</span>
+            <span class="text-[10px] font-mono opacity-80">({filtro.count})</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-6 space-y-14">
+      <!-- Grilla de trabajos -->
+      <div
+        id="trabajos-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        {trabajos.map((item) => {
+          const isMoto = item.categoria === "motos";
+          return (
+            <article
+              data-category={item.categoria}
+              class="trabajo-card group rounded-2xl overflow-hidden border border-neutral-800 hover:border-red-600/70 bg-[#121216] flex flex-col justify-between transition-all duration-300"
+            >
+              <div>
+                <div class="relative aspect-[16/10] overflow-hidden bg-neutral-950">
+                  {item.tipo === "video" ? (
+                    <video
+                      class="w-full h-full object-cover"
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      poster={item.poster}
+                      aria-label={item.alt}
+                    >
+                      <source src={item.src} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#121216] via-transparent to-black/20 pointer-events-none"></div>
+                  <span
+                    class={`absolute top-3 left-3 backdrop-blur-sm border px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider ${
+                      isMoto
+                        ? "bg-black/80 border-white/20 text-neutral-200"
+                        : "bg-black/80 border-red-600/40 text-red-400"
+                    }`}
+                  >
+                    {item.etiqueta}
+                  </span>
+                </div>
+
+                <div class="p-6 space-y-2">
+                  <h2 class="font-headline font-bold uppercase text-base text-white group-hover:text-red-400 transition-colors">
+                    {item.titulo}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                    {item.descripcion}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-6 pb-6 pt-2 border-t border-neutral-800/60">
+                <a
+                  href={item.reelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-xs font-headline uppercase tracking-wider text-neutral-200 hover:text-red-500 transition-colors"
+                >
+                  <span>Ver video en Instagram</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Bloque de seguimiento semanal en Reels + CTAs por división -->
+      <div class="rounded-2xl p-8 md:p-10 bg-[#121217] border border-neutral-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="font-emblem text-[10px] text-red-500 uppercase tracking-widest block">
+            Actualización Continua en Instagram
+          </span>
+          <h2 class="font-headline font-bold uppercase text-xl sm:text-2xl text-white">
+            Seguí nuestras entregas semanales o cotizá tu vehículo
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Publicamos procesos reales de pintura, desabollado, mecánica y
+            diagnóstico en nuestras dos cuentas oficiales.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a
+            href={igTaller}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-[#191920] hover:bg-[#22222b] border border-neutral-700 text-white font-headline text-xs px-4 py-3.5 rounded-xl transition-colors"
+          >
+            Reels Autos ↗
+          </a>
+          <a
+            href={igMotoBox}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-[#191920] hover:bg-[#22222b] border border-neutral-700 text-white font-headline text-xs px-4 py-3.5 rounded-xl transition-colors"
+          >
+            Reels Moto Box ↗
+          </a>
+          <a
+            href={whatsappAutos}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-red-600 hover:bg-red-500 text-white font-headline text-xs px-5 py-3.5 rounded-xl transition-colors"
+          >
+            Cotizar Auto ↗
+          </a>
+          <a
+            href={whatsappMotos}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white hover:bg-neutral-200 text-neutral-950 font-headline font-bold text-xs px-5 py-3.5 rounded-xl transition-colors"
+          >
+            Turno Moto ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const filterButtons =
+      document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+    const cards = document.querySelectorAll<HTMLElement>(".trabajo-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.dataset.filter || "todos";
+
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          b.classList.toggle("bg-red-600", active);
+          b.classList.toggle("border-red-600", active);
+          b.classList.toggle("text-white", active);
+          b.classList.toggle("shadow-lg", active);
+          b.classList.toggle("shadow-red-600/20", active);
+          b.classList.toggle("bg-[#121216]", !active);
+          b.classList.toggle("border-neutral-800", !active);
+          b.classList.toggle("text-neutral-300", !active);
+        });
+
+        cards.forEach((card) => {
+          const match =
+            selected === "todos" || card.dataset.category === selected;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+  </script>
+</BaseLayout>

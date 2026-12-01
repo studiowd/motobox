@@ -1,0 +1,194 @@
+---
+// src/pages/nosotros/index.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../utils/whatsapp";
+
+const whatsappAutos = getWhatsAppUrl("turno");
+const whatsappMotos = getWhatsAppUrl("mecanica");
+const mapsUrl = "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A";
+
+const pilares = [
+  {
+    numero: "01",
+    titulo: "Diagnóstico antes de intervenir",
+    detalle:
+      "Revisamos el vehículo o escaneamos la moto y acordamos un presupuesto transparente antes de desarmar o pintar.",
+  },
+  {
+    numero: "02",
+    titulo: "Oficio + Equipamiento técnico",
+    detalle:
+      "Combinamos desabollado artesanal e igualación Match Color con torquímetros calibrados y diagnóstico JDiag M400 Pro.",
+  },
+  {
+    numero: "03",
+    titulo: "Comunicación sin intermediarios",
+    detalle:
+      "Hablás directo con quienes trabajan sobre tu auto o moto y recibís fotos o videos reales del avance por WhatsApp.",
+  },
+  {
+    numero: "04",
+    titulo: "Dos divisiones en una misma sede",
+    detalle:
+      "En Centenera 908 operan tanto Taller Cantón (Automotores y Seguros) como Moto Box (Mecánica y Estética de Motos).",
+  },
+];
+---
+
+<BaseLayout
+  title="Sobre Nosotros: Taller de Autos y Motos en Hurlingham | Taller Cantón"
+  description="Conocé a Taller Cantón y Moto Box: taller de chapa y pintura automotriz y mecánica de motos en Centenera 908, Hurlingham. Metodología, horarios y ubicación."
+>
+  <!-- 1. HERO INSTITUCIONAL -->
+  <section class="py-16 lg:py-22 bg-gradient-to-b from-[#131317] via-[#0d0d10] to-[#0a0a0a] border-b border-neutral-800/90 bg-tech-grid">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/35 text-red-400 text-[10px] font-emblem uppercase tracking-widest">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>
+          <span>El Taller • Centenera 908, Hurlingham</span>
+        </div>
+
+        <h1 class="font-headline font-bold uppercase text-3xl sm:text-5xl text-white leading-tight">
+          Sobre <span class="text-red-600">Taller Cantón</span>
+        </h1>
+
+        <p class="font-tech text-neutral-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+          Somos un taller integral de Zona Oeste enfocado en devolver la
+          seguridad, simetría y estética original a cada automóvil y
+          motocicleta. Creemos en una regla simple:{" "}
+          <strong class="text-white">el trabajo bien hecho habla por sí mismo</strong>.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href="/chapa-y-pintura/"
+            data-track-cta="about_to_chapa" class="bg-red-600 hover:bg-red-500 text-white font-headline text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors"
+          >
+            División Chapa y Pintura →
+          </a>
+          <a
+            href="/mecanica-de-motos/"
+            data-track-cta="about_to_motobox" class="bg-[#17171e] hover:bg-neutral-800 border border-neutral-700 text-white font-headline text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors"
+          >
+            División Moto Box →
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl overflow-hidden bg-[#121217] border border-neutral-800 shadow-2xl">
+          <img
+            src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg"
+            alt="Trabajo de pintura automotriz en Taller Cantón Hurlingham"
+            class="w-full h-64 object-cover"
+          />
+          <div class="p-5 space-y-1.5 border-t border-neutral-800">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Zona de Influencia
+            </span>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+              Recibimos clientes de Hurlingham, Villa Tesei, William Morris, El
+              Palomar, Morón, Castelar, Ituzaingó y CABA.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PILARES DE TRABAJO -->
+  <section class="py-18 bg-[#0d0d10] border-b border-neutral-800/90">
+    <div class="max-w-7xl mx-auto px-6 space-y-8">
+      <div class="space-y-1.5">
+        <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+          Nuestra Filosofía
+        </span>
+        <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+          Estándares de <span class="text-red-600">calidad y atención</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {pilares.map((p) => (
+          <div class="card-industrial rounded-2xl p-6 sm:p-7 bg-[#121217] border-neutral-800 space-y-2.5">
+            <span class="font-mono text-xs font-bold text-red-500 block">
+              {p.numero}
+            </span>
+            <h3 class="font-headline font-bold uppercase text-base sm:text-lg text-white">
+              {p.titulo}
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              {p.detalle}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SEDE, HORARIOS Y MAPA -->
+  <section class="py-18 bg-[#0a0a0a]">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+          Visitanos con Turno Previo
+        </span>
+        <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+          Ubicación y Horarios
+        </h2>
+
+        <div class="rounded-2xl p-6 bg-[#121216] border border-neutral-800 space-y-4 text-xs sm:text-sm text-neutral-300">
+          <div>
+            <strong class="text-white block">Dirección:</strong>
+            <span>Centenera 908, Hurlingham, Provincia de Buenos Aires</span>
+          </div>
+          <div>
+            <strong class="text-white block">Horarios de atención:</strong>
+            <span>Lunes a viernes: 9:00 a 18:00 hs</span>
+            <br />
+            <span>Sábados: 9:00 a 13:00 hs</span>
+            <br />
+            <span class="text-neutral-500">Domingos y feriados: Cerrado</span>
+          </div>
+          <div class="pt-2 border-t border-neutral-800 space-y-1.5">
+            <p>
+              <strong class="text-white">WhatsApp Autos / Seguros:</strong>{" "}
+              <a href={whatsappAutos} target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-white">
+                {PHONE_LABELS.taller} ↗
+              </a>
+            </p>
+            <p>
+              <strong class="text-white">WhatsApp Moto Box:</strong>{" "}
+              <a href={whatsappMotos} target="_blank" rel="noopener noreferrer" class="text-neutral-200 hover:text-white">
+                {PHONE_LABELS.motobox} ↗
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-xs font-headline uppercase tracking-wider text-red-500 hover:text-white transition-colors"
+        >
+          <span>Abrir ruta en Google Maps</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl overflow-hidden border border-neutral-800 h-80 bg-neutral-950 shadow-2xl">
+          <iframe
+            title="Ubicación de Taller Cantón en Centenera 908, Hurlingham"
+            src="https://www.google.com/maps?q=Centenera%20908%20Hurlingham&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,1431 @@
+---
+// src/pages/mecanica-de-motos/index.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MotoBoxHeader from "../../components/MotoBoxHeader.astro";
+import PreciosOrientativos from "../../components/PreciosOrientativos.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../utils/whatsapp";
+import {
+  MOSTRAR_PRECIOS,
+  PRECIOS_MOTO_SERVICE,
+  PRECIOS_MOTO_SCANNER,
+  PRECIOS_MOTO_PINTURA,
+} from "../../data/precios";
+
+const whatsappMecanica = getWhatsAppUrl("mecanica");
+const SITE_URL = "https://tallercanton.com.ar";
+
+const redes = {
+  instagram: "https://www.instagram.com/motoboxcanton/",
+  instagramReels: "https://www.instagram.com/motoboxcanton/reels/",
+  tiktok: "https://www.tiktok.com/@motoboxcanton",
+  maps: "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  webPadre: "/",
+  whatsapp: whatsappMecanica,
+  telefonoVisible: PHONE_LABELS.motobox,
+  direccion: "Centenera 908, Hurlingham, Buenos Aires",
+  horariosCortos: "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+};
+
+const subpaginasMotoBox = [
+  {
+    codigo: "01",
+    label: "Service y Mantenimiento",
+    bajada:
+      "Cambio de aceite y filtros, regulación de válvulas, frenos y kit de transmisión con torquímetro calibrado.",
+    href: "/mecanica-de-motos/service-mantenimiento/",
+    cta: "Ver Service",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+  },
+  {
+    codigo: "02",
+    label: "Scanner JDiag M400 Pro",
+    bajada:
+      "Diagnóstico de inyección electrónica y ABS, sistema de carga, reset de service y chequeo pre-compra.",
+    href: "/mecanica-de-motos/scanner-diagnostico-jdiag/",
+    cta: "Ver Diagnóstico",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg",
+  },
+  {
+    codigo: "03",
+    label: "Pintura y Estética de Motos",
+    bajada:
+      "Pintura de tanques, reparación de cachas/plásticos y arreglos estéticos por caída de forma particular.",
+    href: "/mecanica-de-motos/chapa-pintura-estetica/",
+    cta: "Ver Pintura Moto",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+  },
+];
+
+const servicios = [
+  {
+    id: "servicio-preventivo",
+    tag: "Mantenimiento",
+    titulo: "Service Preventivo",
+    subtitulo: "Según manual y kilometraje real de tu moto",
+    ctaHref: "/mecanica-de-motos/service-mantenimiento/",
+    ctaLabel: "Ir a Service y Mantenimiento",
+    items: [
+      "Cambio de aceites sintéticos y semi-sintéticos certificados",
+      "Reemplazo de filtros de aceite, aire y combustible",
+      "Control de fluidos, refrigerante y presión de neumáticos",
+      "Limpieza, lubricación y tensado correcto de cadena",
+      "Revisión general de seguridad, luces y tornillería",
+    ],
+  },
+  {
+    id: "servicio-frenos",
+    tag: "Seguridad",
+    titulo: "Frenos, Suspensión y Transmisión",
+    subtitulo: "Frenada firme y tracción confiable todos los días",
+    ctaHref: "/mecanica-de-motos/service-mantenimiento/",
+    ctaLabel: "Ver Transmisión y Frenos",
+    items: [
+      "Cambio de pastillas, zapatas y discos de freno",
+      "Purgado y renovación de líquido de frenos",
+      "Reemplazo de kit de transmisión (cadena, corona y piñón)",
+      "Mantenimiento de barrales, retenes y rodamientos de dirección",
+      "Ajuste y lubricación de embrague, acelerador y comandos",
+    ],
+  },
+  {
+    id: "servicio-motor",
+    tag: "Mecánica",
+    titulo: "Inyección, Válvulas y Motor",
+    subtitulo: "Afinación precisa y pares de apriete de fábrica",
+    ctaHref: "/mecanica-de-motos/service-mantenimiento/",
+    ctaLabel: "Ver Regulación de Válvulas",
+    items: [
+      "Limpieza de cuerpo de mariposa e inyectores",
+      "Medición y regulación de luz de válvulas y distribución",
+      "Carburación, sincronización y puesta a punto",
+      "Reparación parcial e integral de motores monocilíndricos y multi",
+      "Uso de torquímetros calibrados en cada cierre",
+    ],
+  },
+  {
+    id: "servicio-scanner",
+    tag: "Electrónica",
+    titulo: "Scanner JDiag M400 Pro",
+    subtitulo: "Diagnóstico computarizado sin adivinar repuestos",
+    ctaHref: "/mecanica-de-motos/scanner-diagnostico-jdiag/",
+    ctaLabel: "Ir a Scanner JDiag M400 Pro",
+    items: [
+      "Lectura de códigos de falla en motor, inyección FI y ABS",
+      "Monitoreo de sensores y prueba de actuadores en tiempo real",
+      "Borrado de fallas resueltas y reset de testigo de service",
+      "Test profesional de batería, arranque y regulador de voltaje",
+      "Inspección pre-compra para adquirir una moto usada con respaldo",
+    ],
+  },
+  {
+    id: "servicio-escapes",
+    tag: "Accesorios",
+    titulo: "Escapes yEquipamiento",
+    subtitulo: "Montaje prolijo de escapes, defensas y accesorios",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar por instalación de escape / accesorios para mi moto.",
+    ),
+    ctaLabel: "Consultar por WhatsApp",
+    items: [
+      "Instalación de escapes Full System y Slip-On sin fugas",
+      "Montaje y ajuste de dB killer, juntas nuevas y soportes",
+      "Colocación de filtros de alto flujo y bujías Iridium",
+      "Instalación de sliders, defensas, caballetes y portaequipajes",
+      "Verificación de parámetros de inyección post-instalación",
+    ],
+  },
+  {
+    id: "servicio-estetica",
+    tag: "Atención Particular",
+    titulo: "Pintura de Tanques y Caídas",
+    subtitulo: "Respaldo de pintura y colorimetría de Taller Cantón",
+    ctaHref: "/mecanica-de-motos/chapa-pintura-estetica/",
+    ctaLabel: "Ir a Pintura y Estética Moto",
+    items: [
+      "Desarme seguro y pintura de tanques con igualación de color",
+      "Reparación y pintura de cachas, colines y guardabarros",
+      "Recuperación integral post-caída (mecánica + estética)",
+      "Pulido de tanques, burbujas acrílicas y sellado protector",
+      "Atención exclusiva particular abonando el cliente (sin seguros)",
+    ],
+  },
+];
+
+const diferenciales = [
+  {
+    titulo: "Torquímetros calibrados",
+    detalle:
+      "Cada tapón, eje, caliper y tapa se ajusta al par de apriete indicado por manual.",
+  },
+  {
+    titulo: "Presupuesto claro en taller",
+    detalle:
+      "Damos orientación aproximada por WhatsApp y confirmamos el valor exacto revisando tu moto en sede.",
+  },
+  {
+    titulo: "Avance por foto y video",
+    detalle:
+      "Te compartimos por WhatsApp el estado real de filtros, pastillas y repuestos durante el turno.",
+  },
+  {
+    titulo: "Mecánica + Pintura juntas",
+    detalle:
+      "Resolvemos tanto el service mecánico como la pintura de piezas en la misma dirección de Hurlingham.",
+  },
+];
+
+const preciosMotoHub = [
+  PRECIOS_MOTO_SERVICE[0],
+  PRECIOS_MOTO_SERVICE[1],
+  PRECIOS_MOTO_SERVICE[2],
+  PRECIOS_MOTO_SCANNER[0],
+  PRECIOS_MOTO_SCANNER[2],
+  PRECIOS_MOTO_PINTURA[0],
+];
+
+const trabajos = [
+  {
+    servicio: "Aprilia RS 457 — Full System",
+    descripcion: "Instalación de escape completo y service en Moto Box",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+    alt: "Instalación de escape Full System en Aprilia RS 457 en Moto Box Hurlingham",
+    reelUrl: "https://www.instagram.com/reel/Df-7vjatlpm/",
+    badge: "Ver Reel ↗",
+  },
+  {
+    servicio: "Benelli TNT 300 — Pintura",
+    descripcion: "Reparación y pintura de piezas en Taller Cantón",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+    alt: "Benelli TNT 300 tras pasar por pintura en Moto Box Taller Cantón",
+    reelUrl: "https://www.instagram.com/reel/DgKTxWRTifi/",
+    badge: "Ver Reel ↗",
+  },
+  {
+    servicio: "Aprilia RS 457 — Detalle",
+    descripcion: "Control técnico y terminación en nuestro box de Hurlingham",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/123_C.webp",
+    alt: "Aprilia RS 457 en Moto Box by Taller Cantón Hurlingham",
+    reelUrl: "https://www.instagram.com/reel/Df8ivwitAjB/",
+    badge: "Ver Reel ↗",
+  },
+  {
+    servicio: "Entregas en @motoboxcanton",
+    descripcion: "Services semanales, escaneos JDiag y puestas a punto",
+    src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg",
+    alt: "Todos los Reels de mecánica de motos de Moto Box en Instagram",
+    reelUrl: redes.instagramReels,
+    badge: "Todos los Reels ↗",
+  },
+];
+
+const marcas = [
+  "Honda",
+  "Yamaha",
+  "Suzuki",
+  "Kawasaki",
+  "Bajaj",
+  "Benelli",
+  "Aprilia",
+  "KTM",
+  "BMW",
+  "Ducati",
+  "Triumph",
+  "Harley-Davidson",
+  "Royal Enfield",
+  "CFMoto",
+  "Voge",
+  "Kymco",
+  "SYM",
+  "Vespa / Piaggio",
+  "Hero",
+  "TVS",
+];
+
+const faqs = [
+  {
+    pregunta:
+      "¿Qué datos envío por WhatsApp para pedir turno o precio orientativo?",
+    respuesta:
+      "Escribinos al 11 2178-7278 indicando marca, modelo, cilindrada, kilometraje actual y qué necesitás hacer. Te pasamos un valor aproximado de referencia y confirmamos el presupuesto exacto revisando la moto presencialmente con turno.",
+  },
+  {
+    pregunta: "¿Trabajan con seguros para arreglos de motos?",
+    respuesta:
+      "Por el momento no tomamos motos por compañías de seguros. Todos los trabajos de pintura de tanques, reparación de cachas, estética y arreglos por caída se realizan de manera particular abonando directo el cliente.",
+  },
+  {
+    pregunta: "¿Atienden motos de baja, media y alta cilindrada?",
+    respuesta:
+      "Sí. Recibimos motos urbanas de uso diario y unidades naked, sport, trail y touring de media y alta cilindrada, tanto carburadas como a inyección electrónica.",
+  },
+  {
+    pregunta: "¿Hacen revisión pre-compra antes de señar una moto usada?",
+    respuesta:
+      "Sí. Coordinamos un turno en Centenera 908 para escanear ECU/ABS con JDiag M400 Pro, medir batería/carga y revisar motor, frenos, transmisión y chasis antes de tu compra.",
+  },
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "MotorcycleRepair",
+    name: "Moto Box — Taller Mecánico de Motos en Hurlingham",
+    alternateName: "Moto Box by Taller Cantón",
+    url: `${SITE_URL}/mecanica-de-motos/`,
+    description:
+      "Taller mecánico de motos multimarca en Hurlingham, Zona Oeste. Service preventivo, regulación de válvulas, frenos, transmisión, escaneo con JDiag M400 Pro y pintura particular de motos.",
+    telephone: "+54-11-2178-7278",
+    priceRange: "$$",
+    hasMap: redes.maps,
+    image:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Centenera 908",
+      addressLocality: "Hurlingham",
+      addressRegion: "Buenos Aires",
+      addressCountry: "AR",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday"],
+        opens: "09:00",
+        closes: "13:00",
+      },
+    ],
+    areaServed: [
+      "Hurlingham",
+      "Villa Tesei",
+      "William Morris",
+      "El Palomar",
+      "Morón",
+      "Castelar",
+      "Ituzaingó",
+      "Zona Oeste",
+    ],
+    parentOrganization: {
+      "@type": "AutoRepair",
+      name: "Taller Cantón",
+      url: SITE_URL,
+    },
+    sameAs: [redes.instagram, redes.tiktok],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Moto Box — Mecánica de Motos",
+        item: `${SITE_URL}/mecanica-de-motos/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Taller Mecánico de Motos en Hurlingham | Moto Box — Taller Cantón"
+  description="Taller mecánico de motos multimarca en Hurlingham, Zona Oeste: service preventivo, válvulas, transmisión, escaneo JDiag M400 Pro y pintura particular de motos. Precios orientativos."
+  image="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp"
+  hideHeader={true}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+  <div class="bg-[#0a0a0c] text-white min-h-screen overflow-x-clip">
+    <MotoBoxHeader
+      currentPath="/mecanica-de-motos/"
+      ctaLabel="Pedir Turno"
+      ctaHref={redes.whatsapp}
+    />
+
+    <!-- 1. HERO FULL WIDTH -->
+    <section
+      id="inicio"
+      data-track-section="motobox_hero"
+      class="motobox-hero relative min-h-[calc(100svh-44px)] flex items-center overflow-hidden border-b border-neutral-800/80"
+    >
+      <video
+        class="motobox-hero__video absolute inset-0 w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp"
+      >
+        <source
+          src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/Aprilia%20457%20-%20360_%20(1).mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <div class="absolute inset-0 bg-[#070709]/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#070709]/95 via-[#070709]/65 to-[#070709]/15"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-black/25"></div>
+      <div class="motobox-hero__glow pointer-events-none absolute -right-32 top-1/4 w-[34rem] h-[34rem] rounded-full bg-red-600/20 blur-[130px]"></div>
+
+      <div class="relative z-10 w-full max-w-[1500px] mx-auto px-6 sm:px-10 lg:px-16 py-20 md:py-28">
+        <div class="max-w-4xl">
+          <div class="hero-enter hero-delay-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-500/40 text-red-300 mb-7">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <span class="font-emblem text-[10px] sm:text-xs uppercase tracking-[.18em]">
+              División motos · Centenera 908, Hurlingham
+            </span>
+          </div>
+
+          <p class="hero-enter hero-delay-1 text-sm sm:text-base font-semibold uppercase tracking-[.28em] text-neutral-300 mb-3">
+            Tu moto, en buenas manos.
+          </p>
+
+          <h1 class="hero-enter hero-delay-2 font-headline font-extrabold uppercase text-5xl sm:text-7xl lg:text-[6.5rem] tracking-[-.055em] leading-[.88] text-white max-w-5xl">
+            MOTO <span class="text-red-500">BOX</span>
+            <span class="block mt-3 text-[.58em] tracking-[-.035em] text-white/90">
+              Mecánica de motos
+            </span>
+          </h1>
+
+          <p class="hero-enter hero-delay-3 text-sm sm:text-lg text-neutral-200/90 leading-relaxed max-w-2xl mt-7">
+            Service, mecánica integral y diagnóstico electrónico. Atendemos
+            motos de distintas marcas y cilindradas, con un trato claro y
+            cuidado en cada trabajo.
+          </p>
+
+          <div class="hero-enter hero-delay-3 flex flex-wrap items-center gap-3.5 mt-8">
+            <a
+              href={redes.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="motobox_hero_wa"
+              class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider px-6 sm:px-8 py-4 sm:py-5 rounded-xl shadow-xl shadow-red-950/40 hover:-translate-y-1 transition-all duration-300"
+            >
+              <span>Hablemos por WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            {MOSTRAR_PRECIOS && (
+              <a
+                href="#precios"
+                data-track-cta="motobox_hero_prices"
+                class="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/25 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 sm:py-5 rounded-xl transition-all duration-300"
+              >
+                <span>Ver servicios y precios</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
+          </div>
+
+          <div class="hero-enter hero-delay-4 grid grid-cols-3 gap-2 sm:gap-4 mt-12 max-w-2xl">
+            <div class="hero-feature">
+              <span class="font-headline font-bold text-sm sm:text-xl text-white block">
+                Diagnóstico
+              </span>
+              <span class="text-[10px] sm:text-xs text-neutral-300">
+                Scanner y revisión
+              </span>
+            </div>
+            <div class="hero-feature">
+              <span class="font-headline font-bold text-sm sm:text-xl text-red-400 block">
+                Cuidado
+              </span>
+              <span class="text-[10px] sm:text-xs text-neutral-300">
+                Cada detalle cuenta
+              </span>
+            </div>
+            <div class="hero-feature">
+              <span class="font-headline font-bold text-sm sm:text-xl text-white block">
+                Multimarca
+              </span>
+              <span class="text-[10px] sm:text-xs text-neutral-300">
+                Todas las cilindradas
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-enter hero-delay-4 hidden xl:flex absolute right-16 bottom-16 items-center gap-4 rounded-2xl border border-white/15 bg-black/35 backdrop-blur-xl px-5 py-4">
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[.2em] text-red-300 font-bold">
+              Atención con turno
+            </span>
+            <span class="block text-xs text-white/80 mt-1">
+              {redes.horariosCortos}
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-600/70 to-transparent"></div>
+    </section>
+
+    <!-- 2. RUTAS DEDICADAS (3 ÁREAS DE MOTO BOX) -->
+    <section
+      id="especialidades"
+      data-track-section="motobox_pillars"
+      class="scroll-mt-20 py-18 md:py-20 bg-[#0d0d11] border-b border-neutral-800/80"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Secciones Especializadas
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+              Elegí el servicio para <span class="text-red-600">tu moto</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Entrá a cada sección para ver tareas detalladas, precios de
+            referencia y consultar directo por WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {subpaginasMotoBox.map((area) => (
+            <a
+              href={area.href}
+              data-track-cta={`motobox_pillar_${area.codigo}`}
+              class="group relative rounded-2xl overflow-hidden bg-[#14141a] border border-neutral-800 hover:border-red-600/70 transition-all flex flex-col justify-between min-h-[320px]"
+            >
+              <img
+                src={area.imagen}
+                alt={area.label}
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-55 group-hover:scale-105 transition-all duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/80 to-[#0a0a0c]/25"></div>
+
+              <div class="relative z-10 p-6 flex items-center justify-between">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-black/80 border border-red-600/35 text-red-400">
+                  ÁREA {area.codigo}
+                </span>
+                <span class="w-9 h-9 rounded-full bg-black/80 border border-white/15 group-hover:bg-red-600 group-hover:border-red-500 text-white flex items-center justify-center text-sm transition-colors">
+                  →
+                </span>
+              </div>
+
+              <div class="relative z-10 p-6 space-y-2.5">
+                <h3 class="font-headline font-bold uppercase text-xl text-white group-hover:text-red-400 transition-colors">
+                  {area.label}
+                </h3>
+                <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                  {area.bajada}
+                </p>
+                <span class="inline-flex items-center gap-1.5 pt-1 font-headline text-xs uppercase tracking-wider text-red-500 group-hover:text-white transition-colors">
+                  <span>{area.cta}</span>
+                  <span>→</span>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATÁLOGO COMPLETO DE MECÁNICA, ELECTRÓNICA Y ESTÉTICA -->
+    <section
+      id="servicios"
+      data-track-section="motobox_catalog"
+      class="scroll-mt-20 py-18 md:py-22 bg-[#0a0a0c] border-b border-neutral-800/80"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="max-w-2xl space-y-2">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Taller Multimarca • Hurlingham
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+            Servicios de <span class="text-red-600">Mecánica y Pintura</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-400">
+            Mantenimiento periódico, diagnóstico electrónico, montaje de
+            accesorios y pintura particular en la misma sede.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {servicios.map((servicio) => (
+            <article
+              id={servicio.id}
+              class="card-industrial rounded-2xl p-6 sm:p-7 bg-[#121217] border-neutral-800 flex flex-col justify-between gap-6"
+            >
+              <div class="space-y-4">
+                <span class="inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-red-600/10 border border-red-600/25 text-red-400">
+                  {servicio.tag}
+                </span>
+
+                <div>
+                  <h3 class="font-headline font-bold uppercase text-lg text-white">
+                    {servicio.titulo.replace("yEquipamiento", "y Equipamiento")}
+                  </h3>
+                  <p class="text-xs text-neutral-400 mt-1">
+                    {servicio.subtitulo}
+                  </p>
+                </div>
+
+                <ul class="space-y-2 text-xs sm:text-sm text-neutral-200">
+                  {servicio.items.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-red-500 font-bold mt-0.5">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="pt-3 border-t border-neutral-800/80">
+                <a
+                  href={servicio.ctaHref}
+                  target={
+                    servicio.ctaHref.startsWith("http") ? "_blank" : undefined
+                  }
+                  rel={
+                    servicio.ctaHref.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  data-track-cta={`motobox_service_${servicio.id}`}
+                  class="inline-flex items-center gap-2 text-xs font-headline uppercase tracking-wider text-red-400 hover:text-white transition-colors"
+                >
+                  <span>{servicio.ctaLabel}</span>
+                  <span>{servicio.ctaHref.startsWith("http") ? "↗" : "→"}</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+          {diferenciales.map((dif, idx) => (
+            <div class="rounded-2xl p-5 bg-[#121217] border border-neutral-800 space-y-1.5">
+              <span class="font-mono text-xs text-red-500 font-bold block">
+                0{idx + 1}
+              </span>
+              <h3 class="font-headline font-bold uppercase text-sm text-white">
+                {dif.titulo}
+              </h3>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                {dif.detalle}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRECIOS ORIENTATIVOS MOTO BOX -->
+    <PreciosOrientativos
+      id="precios"
+      kicker="Referencias Moto Box"
+      tituloPrefix="Precios"
+      tituloHighlight="Orientativos"
+      subtitulo="Valores aproximados de service, transmisión, escaneo JDiag y pintura particular."
+      notaExtra="Recordá que en motocicletas no trabajamos con compañías de seguros; los arreglos estéticos y de pintura se realizan de forma particular."
+      items={preciosMotoHub}
+    />
+
+    <!-- 5. TRABAJOS REALES EN REELS -->
+    <section
+      id="trabajos"
+      data-track-section="motobox_reels"
+      class="scroll-mt-20 py-18 md:py-20 bg-[#0d0d11] border-b border-neutral-800/80"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              @motoboxcanton
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white mt-1">
+              Trabajos Reales en <span class="text-red-600">Reels</span>
+            </h2>
+          </div>
+          <span class="text-xs text-neutral-400">
+            Tocá cualquier tarjeta para ver el video en Instagram
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {trabajos.map((item) => (
+            <a
+              href={item.reelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative aspect-[4/5] rounded-2xl overflow-hidden border border-neutral-800 hover:border-red-600/70 transition-all block bg-[#14141a]"
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent"></div>
+
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-black/80 border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white group-hover:bg-red-600 group-hover:border-red-500 transition-colors">
+                {item.badge}
+              </span>
+
+              <div class="absolute bottom-4 left-4 right-4 space-y-1">
+                <h3 class="font-headline font-bold uppercase text-sm text-white group-hover:text-red-400 transition-colors">
+                  {item.servicio}
+                </h3>
+                <p class="text-xs text-neutral-300 line-clamp-2">
+                  {item.descripcion}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PREGUNTAS FRECUENTES MOTO BOX -->
+    <section
+      data-track-section="motobox_faqs"
+      class="py-18 bg-[#0a0a0c] border-b border-neutral-800/80"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Consultas Habituales
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Preguntas <span class="text-red-600">frecuentes</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#121217] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COBERTURA MULTIMARCA + CTA FINAL -->
+    <section
+      id="turno"
+      data-track-section="motobox_final_cta"
+      class="scroll-mt-20 py-18 md:py-22 bg-[#0d0d11]"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="rounded-2xl p-6 sm:p-8 bg-[#121217] border border-neutral-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+              Cobertura multimarca • Scanner JDiag M400 Pro
+            </span>
+            <span class="text-xs text-neutral-400">
+              Baja, media y alta cilindrada
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {marcas.map((marca) => (
+              <span class="px-3 py-1.5 rounded-lg bg-[#0a0a0d] border border-neutral-800 text-xs text-neutral-200">
+                {marca}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative rounded-3xl overflow-hidden bg-[#121217] border border-red-600/35">
+          <img
+            src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp"
+            alt="Taller mecánico de motos Moto Box en Hurlingham"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover opacity-20"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0c]/90 to-[#0a0a0c]/70"></div>
+
+          <div class="relative z-10 p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="space-y-3 max-w-xl">
+              <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+                Moto Box • Recepción en Hurlingham
+              </span>
+              <h2 class="font-headline font-bold uppercase text-3xl sm:text-4xl text-white">
+                Reservá tu <span class="text-red-600">turno</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Escribinos con{" "}
+                <strong class="text-white">
+                  marca, modelo, cilindrada y km
+                </strong>{" "}
+                al WhatsApp exclusivo de Moto Box para coordinar ingreso en{" "}
+                <strong class="text-white">{redes.direccion}</strong>.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+              <a
+                href={redes.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="motobox_final_wa"
+                class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+              >
+                <span>WhatsApp {redes.telefonoVisible}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href={redes.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="motobox_final_maps"
+                class="inline-flex items-center gap-2 bg-[#181820] hover:bg-[#22222c] border border-neutral-700 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-5 py-4 rounded-xl transition-colors"
+              >
+                <span>Cómo llegar</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style is:global>
+    :root {
+      --motobox-font-display: "Space Grotesk", sans-serif;
+      --motobox-font-body: "Manrope", sans-serif;
+    }
+
+    body {
+      font-family: var(--motobox-font-body);
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-headline {
+      font-family: var(--motobox-font-display);
+    }
+
+    .motobox-hero {
+      isolation: isolate;
+      background: #08080a;
+    }
+
+    .motobox-hero__video {
+      object-position: center 54%;
+      filter: saturate(0.88) contrast(1.08);
+      animation: hero-video-in 1.6s ease both;
+    }
+
+    .motobox-hero__glow {
+      animation: glow-drift 9s ease-in-out infinite alternate;
+    }
+
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: hero-enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    }
+
+    .hero-delay-1 {
+      animation-delay: 0.12s;
+    }
+    .hero-delay-2 {
+      animation-delay: 0.25s;
+    }
+    .hero-delay-3 {
+      animation-delay: 0.4s;
+    }
+    .hero-delay-4 {
+      animation-delay: 0.58s;
+    }
+
+    .hero-feature {
+      min-width: 0;
+      padding: 14px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 13px;
+      background: rgba(12, 12, 16, 0.58);
+      backdrop-filter: blur(12px);
+      transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+    }
+
+    .hero-feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(20, 15, 18, 0.78);
+    }
+
+    .card-industrial {
+      transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .card-industrial:hover {
+      transform: translateY(-6px);
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes hero-enter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hero-video-in {
+      from {
+        opacity: 0.35;
+        transform: scale(1.035);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes glow-drift {
+      from {
+        transform: translate3d(0, -2%, 0) scale(0.94);
+        opacity: 0.55;
+      }
+      to {
+        transform: translate3d(-8%, 8%, 0) scale(1.08);
+        opacity: 0.9;
+      }
+    }
+
+    @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+    :root {
+      --motobox-bg: #09090b;
+      --motobox-surface: #121216;
+      --motobox-card: #17171c;
+      --motobox-border: #303036;
+      --motobox-red: #e31b2b;
+      --motobox-red-light: #ff3545;
+      --motobox-white: #f5f5f5;
+      --motobox-muted: #a1a1aa;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      background: var(--motobox-bg);
+      color: var(--motobox-white);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-headline {
+      font-family: "Barlow Condensed", sans-serif;
+    }
+
+    .font-emblem {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+    }
+
+    /* HERO */
+
+    .motobox-hero {
+      min-height: min(900px, calc(100svh - 44px));
+      isolation: isolate;
+      background: #08080a;
+    }
+
+    .motobox-hero__video {
+      object-position: center 52%;
+      filter: saturate(0.95) contrast(1.12);
+      animation: hero-video-in 1.5s ease both;
+    }
+
+    .motobox-hero > div[class*="bg-gradient-to-r"] {
+      background: linear-gradient(
+        90deg,
+        rgba(7, 7, 9, 0.94) 0%,
+        rgba(7, 7, 9, 0.78) 38%,
+        rgba(7, 7, 9, 0.25) 100%
+      );
+    }
+
+    .motobox-hero h1 {
+      font-size: clamp(4.5rem, 9vw, 8.5rem);
+      line-height: 0.82;
+      letter-spacing: -0.045em;
+      max-width: 1000px;
+    }
+
+    .motobox-hero h1 span.block {
+      font-size: 0.46em;
+      letter-spacing: -0.015em;
+      line-height: 1;
+      margin-top: 22px;
+    }
+
+    .motobox-hero p {
+      max-width: 660px;
+    }
+
+    .motobox-hero .hero-feature {
+      min-width: 0;
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      background: rgba(15, 15, 18, 0.72);
+      backdrop-filter: blur(14px);
+      transition: 0.3s ease;
+    }
+
+    .hero-feature:hover {
+      transform: translateY(-5px);
+      border-color: var(--motobox-red);
+      background: rgba(35, 15, 18, 0.85);
+    }
+
+    /* SECCIONES */
+
+    #especialidades,
+    #servicios,
+    #trabajos,
+    #turno {
+      padding-top: 110px;
+      padding-bottom: 110px;
+    }
+
+    #especialidades > div,
+    #servicios > div,
+    #trabajos > div,
+    #turno > div {
+      max-width: 1440px;
+      padding-left: 36px;
+      padding-right: 36px;
+    }
+
+    /* TITULOS */
+
+    #especialidades h2,
+    #servicios h2,
+    #trabajos h2,
+    [data-track-section="motobox_faqs"] h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    #especialidades > div > div:first-child p,
+    #servicios > div > div:first-child p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--motobox-muted);
+    }
+
+    /* TARJETAS DE ESPECIALIDADES */
+
+    #especialidades .grid {
+      gap: 22px;
+    }
+
+    #especialidades a {
+      min-height: 390px;
+      border-radius: 18px;
+      border-color: var(--motobox-border);
+      background: var(--motobox-card);
+      transition:
+        transform 0.4s ease,
+        border-color 0.4s ease;
+    }
+
+    #especialidades a:hover {
+      transform: translateY(-7px);
+      border-color: var(--motobox-red);
+    }
+
+    #especialidades a img {
+      opacity: 0.56;
+      transition:
+        transform 0.8s ease,
+        opacity 0.5s ease;
+    }
+
+    #especialidades a:hover img {
+      opacity: 0.75;
+      transform: scale(1.07);
+    }
+
+    #especialidades a h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 27px;
+      line-height: 1.05;
+    }
+
+    /* CATÁLOGO */
+
+    #servicios .grid {
+      gap: 20px;
+    }
+
+    .card-industrial {
+      background: linear-gradient(145deg, #19191e, #111114);
+      border: 1px solid var(--motobox-border);
+      border-radius: 16px;
+      padding: 30px;
+      transition: 0.35s ease;
+    }
+
+    .card-industrial:hover {
+      transform: translateY(-5px);
+      border-color: rgba(227, 27, 43, 0.65);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-industrial h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 25px;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .card-industrial p,
+    .card-industrial li {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .card-industrial li {
+      color: #d4d4d8;
+    }
+
+    .card-industrial li span:first-child {
+      color: var(--motobox-red-light);
+    }
+
+    .card-industrial > div:last-child {
+      border-color: #33333a;
+    }
+
+    /* DIFERENCIALES */
+
+    #servicios .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4 > div {
+      background: #141418;
+      border: 1px solid var(--motobox-border);
+      border-radius: 14px;
+      padding: 23px;
+    }
+
+    /* PRECIOS */
+
+    #precios {
+      scroll-margin-top: 90px;
+    }
+
+    /* TRABAJOS REALES */
+
+    #trabajos a {
+      border-radius: 16px;
+      border-color: var(--motobox-border);
+      transition:
+        border-color 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    #trabajos a:hover {
+      transform: translateY(-6px);
+      border-color: var(--motobox-red);
+    }
+
+    #trabajos a img {
+      transition: transform 0.7s ease;
+    }
+
+    #trabajos a:hover img {
+      transform: scale(1.06);
+    }
+
+    /* FAQ */
+
+    [data-track-section="motobox_faqs"] details {
+      border-radius: 13px;
+      background: #141418;
+      border-color: #292930;
+      transition: border-color 0.3s ease;
+    }
+
+    [data-track-section="motobox_faqs"] details:hover,
+    [data-track-section="motobox_faqs"] details[open] {
+      border-color: rgba(227, 27, 43, 0.65);
+    }
+
+    [data-track-section="motobox_faqs"] summary {
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+      padding: 22px;
+    }
+
+    [data-track-section="motobox_faqs"] details > div {
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    /* MARCAS */
+
+    #turno span[class*="rounded-lg"] {
+      padding: 10px 15px;
+      border-color: #303036;
+      background: #18181d;
+      font-size: 12px;
+      transition: 0.25s ease;
+    }
+
+    #turno span[class*="rounded-lg"]:hover {
+      border-color: var(--motobox-red);
+      color: white;
+    }
+
+    /* CTA FINAL */
+
+    #turno .rounded-3xl {
+      border-color: rgba(227, 27, 43, 0.5);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    #turno .rounded-3xl h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    /* BOTONES */
+
+    a[class*="bg-red-600"] {
+      background: var(--motobox-red);
+      transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    a[class*="bg-red-600"]:hover {
+      background: var(--motobox-red-light);
+      box-shadow: 0 10px 35px rgba(227, 27, 43, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* ANIMACIONES */
+
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(25px);
+      animation: hero-enter 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    }
+
+    .hero-delay-1 {
+      animation-delay: 0.12s;
+    }
+    .hero-delay-2 {
+      animation-delay: 0.25s;
+    }
+    .hero-delay-3 {
+      animation-delay: 0.4s;
+    }
+    .hero-delay-4 {
+      animation-delay: 0.58s;
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(35px);
+      transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes hero-enter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes hero-video-in {
+      from {
+        opacity: 0.3;
+        transform: scale(1.04);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .motobox-hero {
+        min-height: 780px;
+      }
+
+      .motobox-hero h1 {
+        font-size: clamp(4rem, 15vw, 6rem);
+      }
+
+      .motobox-hero h1 span.block {
+        font-size: 0.48em;
+        margin-top: 17px;
+      }
+
+      .motobox-hero__video {
+        object-position: 58% center;
+      }
+
+      #especialidades,
+      #servicios,
+      #trabajos,
+      #turno {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+
+      #especialidades > div,
+      #servicios > div,
+      #trabajos > div,
+      #turno > div {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      #especialidades a {
+        min-height: 340px;
+      }
+
+      .card-industrial {
+        padding: 23px;
+      }
+
+      .hero-feature {
+        padding: 12px 10px !important;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .motobox-hero {
+        min-height: 740px;
+      }
+
+      .motobox-hero .hero-feature span:first-child {
+        font-size: 13px;
+      }
+
+      .motobox-hero .hero-feature span:last-child {
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .hero-enter,
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <script>
+    const revealTargets = document.querySelectorAll(
+      "#especialidades > div, #servicios > div, #trabajos > div, [data-track-section='motobox_faqs'] > div, #turno > div",
+    );
+
+    revealTargets.forEach((element) =>
+      element.classList.add("reveal-on-scroll"),
+    );
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealTargets.forEach((element) => element.classList.add("is-visible"));
+    }
+  </script>
+</BaseLayout>

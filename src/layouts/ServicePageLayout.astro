@@ -1,0 +1,1064 @@
+---
+// src/layouts/ServicePageLayout.astro
+import BaseLayout from "./BaseLayout.astro";
+import PreciosOrientativos from "../components/PreciosOrientativos.astro";
+import { MOSTRAR_PRECIOS, type PrecioServicio } from "../data/precios";
+
+export interface HeroAcceso {
+  label: string;
+  href: string;
+}
+
+export interface ServicioItem {
+  id: string;
+  titulo: string;
+  subtitulo: string;
+  icono: string;
+  poster: string;
+  video?: string;
+  mediaClass?: string;
+  items: string[];
+  ctaHref: string;
+  ctaLabel?: string;
+}
+
+export interface TrabajoReel {
+  servicio: string;
+  descripcion: string;
+  src: string;
+  alt: string;
+  reelUrl: string;
+  badge: string;
+}
+
+export interface ConfianzaItem {
+  icono: string;
+  linea1: string;
+  linea2: string;
+}
+
+export interface RedSocialCard {
+  titulo: string;
+  descripcion: string;
+  linkLabel: string;
+  href: string;
+  external?: boolean;
+  icono: "instagram" | "tiktok" | "globe" | "moto" | "whatsapp";
+  destacada?: boolean;
+}
+
+export interface PasoProceso {
+  numero: string;
+  titulo: string;
+  detalle: string;
+}
+
+export interface FaqServiceItem {
+  pregunta: string;
+  respuesta: string;
+}
+
+export interface SecondaryBanner {
+  kicker: string;
+  titulo: string;
+  descripcion: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  hideHeader?: boolean;
+  hideReviews?: boolean;
+  seoSchema: Record<string, unknown> | Record<string, unknown>[];
+  scrollOffset?: number;
+
+  // Hero
+  heroBadge: string;
+  heroTitleLine1: string;
+  heroTitleHighlight: string;
+  heroVideoPoster: string;
+  heroVideoSrc: string;
+  accesosHero: HeroAcceso[];
+  heroDescription: string;
+  heroPrimaryCtaHref: string;
+  heroPrimaryCtaLabel: string;
+
+  // Servicios
+  serviciosHeadingPrefix: string;
+  serviciosHeadingHighlight: string;
+  servicios: ServicioItem[];
+
+  // Confianza
+  confianzaItems: ConfianzaItem[];
+
+  // Precios orientativos opcionales
+  preciosItems?: PrecioServicio[];
+  preciosSubtitle?: string;
+  preciosNotaExtra?: string;
+
+  // Opcionales de conversión extra
+  pasosHeading?: string;
+  pasosSubtitle?: string;
+  pasos?: PasoProceso[];
+  secondaryBanner?: SecondaryBanner;
+  faqs?: FaqServiceItem[];
+
+  // Reels + SEO lateral
+  reelsHeading: string;
+  reelsHint: string;
+  trabajos: TrabajoReel[];
+  seoKicker: string;
+  seoTitle: string;
+  seoParagraph: string;
+  seoBullets: string[];
+  marcasLabel: string;
+  marcas: string[];
+  direccion: string;
+  mapsUrl: string;
+  horariosCortos: string;
+
+  // Redes
+  redesKicker: string;
+  redesHeadingHighlight: string;
+  redesSubtitle: string;
+  redesCards: RedSocialCard[];
+
+  // CTA final
+  ctaId: string;
+  ctaImage: string;
+  ctaImageAlt: string;
+  ctaKicker: string;
+  ctaTitlePrefix: string;
+  ctaTitleHighlight: string;
+  ctaTagline: string;
+  whatsappHref: string;
+  telefonoVisible: string;
+}
+
+const {
+  title,
+  description,
+  hideHeader = false,
+  hideReviews = false,
+  seoSchema,
+  scrollOffset = 110,
+  heroBadge,
+  heroTitleLine1,
+  heroTitleHighlight,
+  heroVideoPoster,
+  heroVideoSrc,
+  accesosHero,
+  heroDescription,
+  heroPrimaryCtaHref,
+  heroPrimaryCtaLabel,
+  serviciosHeadingPrefix,
+  serviciosHeadingHighlight,
+  servicios,
+  confianzaItems,
+  preciosItems = [],
+  preciosSubtitle,
+  preciosNotaExtra,
+  pasosHeading = "Cómo cotizamos y trabajamos",
+  pasosSubtitle = "Por foto te orientamos rápido; de forma presencial con turno definimos el valor exacto.",
+  pasos = [],
+  secondaryBanner,
+  faqs = [],
+  reelsHeading,
+  reelsHint,
+  trabajos,
+  seoKicker,
+  seoTitle,
+  seoParagraph,
+  seoBullets,
+  marcasLabel,
+  marcas,
+  direccion,
+  mapsUrl,
+  horariosCortos,
+  redesKicker,
+  redesHeadingHighlight,
+  redesSubtitle,
+  redesCards,
+  ctaId,
+  ctaImage,
+  ctaImageAlt,
+  ctaKicker,
+  ctaTitlePrefix,
+  ctaTitleHighlight,
+  ctaTagline,
+  whatsappHref,
+  telefonoVisible,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={heroVideoPoster}
+  hideHeader={hideHeader}
+  hideReviews={hideReviews}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+
+  <slot name="subnav" />
+
+  <!-- 1. HERO FULL-WIDTH -->
+  <section
+    id="inicio"
+    data-track-section="service_hero"
+    class="scroll-mt-24 relative min-h-[560px] flex items-center pt-16 pb-20 bg-[#08080b] overflow-hidden border-b border-red-600/35"
+  >
+    <div class="absolute inset-0 z-0">
+      <img
+        src={heroVideoPoster}
+        alt={`${heroTitleLine1} ${heroTitleHighlight}`}
+        class="w-full h-full object-cover object-center opacity-55"
+      />
+      {heroVideoSrc && (
+        <video
+          class="absolute inset-0 w-full h-full object-cover object-right opacity-75"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={heroVideoPoster}
+        >
+          <source src={heroVideoSrc} type="video/mp4" />
+        </video>
+      )}
+      <div class="absolute inset-0 bg-gradient-to-r from-[#08080b] via-[#08080b]/88 to-[#08080b]/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#08080b] via-transparent to-[#08080b]/55"></div>
+    </div>
+
+    <div class="hidden lg:block absolute -left-24 top-0 h-full w-32 bg-red-600/15 -skew-x-12 border-r border-red-600/40 pointer-events-none z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-20 w-full">
+      <div class="max-w-2xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-red-600/15 border border-red-600/40 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>
+          <span class="font-emblem text-red-400 text-[10px] tracking-widest uppercase">
+            {heroBadge}
+          </span>
+        </div>
+
+        <h1 class="font-headline font-bold uppercase text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white">
+          {heroTitleLine1} <br />
+          <span class="text-red-600 drop-shadow-[0_0_24px_rgba(220,38,38,0.45)]">
+            {heroTitleHighlight}
+          </span>
+        </h1>
+
+        <p class="font-tech text-neutral-200 text-sm sm:text-base leading-relaxed max-w-xl">
+          {heroDescription}
+        </p>
+
+        <ul
+          aria-label="Accesos rápidos a servicios"
+          class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl pt-1"
+        >
+          {accesosHero.map((acceso) => (
+            <li>
+              <a
+                href={acceso.href}
+                data-scroll-link
+                data-track-cta="hero_anchor"
+                class="group relative overflow-hidden flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-black/65 backdrop-blur-sm border border-white/10 hover:border-red-600/80 hover:bg-red-600/15 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <span class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-4 bg-red-600 -skew-x-12 shrink-0 group-hover:h-5 transition-all" />
+                  <span class="font-headline text-xs text-white tracking-wide">
+                    {acceso.label}
+                  </span>
+                </span>
+                <span class="text-red-500 text-xs group-hover:translate-x-0.5 transition-transform">
+                  ↓
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a
+            href={heroPrimaryCtaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="service_hero_primary"
+            class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl shadow-[0_0_25px_rgba(220,38,38,0.35)] transition-all"
+          >
+            <span>{heroPrimaryCtaLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          {MOSTRAR_PRECIOS && preciosItems.length > 0 ? (
+            <a
+              href="#precios"
+              data-scroll-link
+              data-track-cta="service_hero_prices"
+              class="inline-flex items-center gap-2 bg-black/60 backdrop-blur-sm border border-neutral-700 hover:border-red-600 text-neutral-200 hover:text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-all"
+            >
+              <span>Precios orientativos</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          ) : (
+            <a
+              href="#servicios"
+              data-scroll-link
+              class="inline-flex items-center gap-2 bg-black/60 backdrop-blur-sm border border-neutral-700 hover:border-red-600 text-neutral-200 hover:text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-all"
+            >
+              <span>Ver servicios</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BARRA DE CONFIANZA -->
+  <section class="py-10 bg-[#0d0d11] border-b border-neutral-800/90">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-neutral-800">
+        {confianzaItems.map((item) => (
+          <div class="flex items-center justify-start sm:justify-center gap-3.5 lg:px-6">
+            {item.icono === "shield" && (
+              <svg
+                class="w-9 h-9 text-red-600 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12l2 2 4-4"
+                />
+              </svg>
+            )}
+            {item.icono === "clock" && (
+              <svg
+                class="w-9 h-9 text-red-600 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 7v5l3 2"
+                />
+              </svg>
+            )}
+            {item.icono === "home" && (
+              <svg
+                class="w-9 h-9 text-red-600 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3 10l9-6 9 6v10H3V10z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8 20v-7h8v7M8 15h8"
+                />
+              </svg>
+            )}
+            {item.icono === "doc" && (
+              <svg
+                class="w-9 h-9 text-red-600 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"
+                />
+              </svg>
+            )}
+            {item.icono === "sparkle" && (
+              <svg
+                class="w-9 h-9 text-red-600 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"
+                />
+              </svg>
+            )}
+            <span class="text-xs sm:text-sm font-semibold text-white leading-snug">
+              {item.linea1}
+              <br />
+              <span class="text-neutral-400 font-normal">{item.linea2}</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GRILLA DE SERVICIOS -->
+  <section
+    id="servicios"
+    data-track-section="service_cards"
+    class="scroll-mt-24 py-18 bg-[#0a0a0d] relative"
+  >
+    <div class="max-w-7xl mx-auto px-6 space-y-10">
+      <div class="flex items-center gap-4">
+        <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white shrink-0">
+          {serviciosHeadingPrefix}{" "}
+          <span class="text-red-600">{serviciosHeadingHighlight}</span>
+        </h2>
+        <div class="h-[2px] flex-1 bg-gradient-to-r from-red-600/80 to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {servicios.map((servicio) => (
+          <article
+            id={servicio.id}
+            class="video-card scroll-mt-28 group relative rounded-2xl overflow-hidden border border-neutral-800 hover:border-red-600/80 bg-[#111116] shadow-2xl transition-all duration-300 min-h-[340px] flex flex-col justify-between"
+          >
+            <div class="absolute inset-0 z-0 overflow-hidden">
+              <img
+                src={servicio.poster}
+                alt={servicio.titulo}
+                loading="lazy"
+                class={`w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ${servicio.mediaClass ?? "opacity-55"}`}
+              />
+              {servicio.video && (
+                <video
+                  class="video-hover absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-80 transition-opacity duration-500"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster={servicio.poster}
+                >
+                  <source src={servicio.video} type="video/mp4" />
+                </video>
+              )}
+              <div class="absolute inset-0 bg-gradient-to-r from-[#0d0d11] via-[#0d0d11]/90 to-[#0d0d11]/35" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d11]/95 via-transparent to-[#0d0d11]/50" />
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-4 border-b border-white/10 bg-black/50 backdrop-blur-[2px] pr-4">
+              <div class="flex items-center gap-4">
+                <div class="relative bg-gradient-to-br from-red-600 to-red-800 px-5 py-4 flex items-center justify-center shrink-0 clip-diagonal">
+                  {(servicio.icono === "wrench" ||
+                    servicio.icono === "hammer") && (
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                      />
+                    </svg>
+                  )}
+                  {servicio.icono === "spray" && (
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M7 21h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2zM9 10V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3M12 5V3M16 4l2-1M17 7h2"
+                      />
+                    </svg>
+                  )}
+                  {servicio.icono === "shield" && (
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M9 12l2 2 4-4"
+                      />
+                    </svg>
+                  )}
+                  {(servicio.icono === "paint" ||
+                    servicio.icono === "sparkle") && (
+                    <svg
+                      class="w-6 h-6 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3zM5 17l1 2.2L8.2 20 6 21l-1 2.2L4 21l-2.2-1L4 19.2 5 17z"
+                      />
+                    </svg>
+                  )}
+                </div>
+
+                <div class="py-3">
+                  <h3 class="font-headline font-bold uppercase text-base sm:text-lg text-white leading-tight">
+                    {servicio.titulo}
+                  </h3>
+                  <p class="text-xs text-neutral-300 mt-0.5">
+                    {servicio.subtitulo}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 p-6 flex-1 flex flex-col justify-between gap-6">
+              <ul class="space-y-2.5 max-w-md">
+                {servicio.items.map((item) => (
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-100">
+                    <svg
+                      class="w-4 h-4 text-red-500 shrink-0 mt-0.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div>
+                <a
+                  href={servicio.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location={`service_card_${servicio.id}`}
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-headline uppercase tracking-wider transition-all shadow-lg shadow-red-600/20"
+                >
+                  <span>
+                    {servicio.ctaLabel ??
+                      `Consultar ${servicio.titulo.split(" ")[0]}`}
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {secondaryBanner && (
+        <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-[#171215] via-[#131318] to-[#111116] border border-red-600/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-400 block">
+              {secondaryBanner.kicker}
+            </span>
+            <h3 class="font-headline font-bold uppercase text-lg sm:text-2xl text-white">
+              {secondaryBanner.titulo}
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              {secondaryBanner.descripcion}
+            </p>
+          </div>
+          <a
+            href={secondaryBanner.ctaHref}
+            data-track-cta="secondary_banner"
+            class="inline-flex items-center gap-2 bg-white hover:bg-neutral-200 text-neutral-950 font-headline font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shrink-0 transition-colors"
+          >
+            <span>{secondaryBanner.ctaLabel}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 3B. PRECIOS ORIENTATIVOS -->
+  {preciosItems.length > 0 && (
+    <PreciosOrientativos
+      id="precios"
+      subtitulo={preciosSubtitle}
+      notaExtra={preciosNotaExtra}
+      items={preciosItems}
+    />
+  )}
+
+  <!-- 3C. PROCESO DE COTIZACIÓN Y REVISIÓN PRESENCIAL -->
+  {pasos.length > 0 && (
+    <section
+      data-track-section="service_steps"
+      class="py-16 bg-[#0e0e13] border-b border-neutral-800/90"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Cómo Presupuestamos
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+              {pasosHeading}
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            {pasosSubtitle}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pasos.map((p) => (
+            <div class="card-industrial rounded-2xl p-6 bg-[#131319] border-neutral-800 space-y-2">
+              <span class="font-mono text-xs font-bold text-red-500 block">
+                {p.numero}
+              </span>
+              <h3 class="font-headline uppercase text-sm sm:text-base text-white">
+                {p.titulo}
+              </h3>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                {p.detalle}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 4. REELS + BLOQUE SEO / MARCAS / UBICACIÓN -->
+  <section
+    id="trabajos"
+    data-track-section="service_reels_seo"
+    class="scroll-mt-24 py-18 bg-[#0b0b0f]"
+  >
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-4 flex-1">
+            <h2 class="font-headline font-bold uppercase text-xl sm:text-2xl text-white shrink-0">
+              {reelsHeading}
+            </h2>
+            <div class="h-[2px] flex-1 bg-gradient-to-r from-red-600/80 to-transparent"></div>
+          </div>
+          <span class="hidden sm:inline text-xs text-neutral-400">
+            {reelsHint}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {trabajos.map((item) => (
+            <a
+              href={item.reelUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.badge}: ${item.servicio}`}
+              class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-800 hover:border-red-600 group transition-all duration-300 block shadow-lg"
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15 group-hover:via-black/20 transition-colors" />
+
+              <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-black/75 backdrop-blur-sm border border-white/15 group-hover:border-red-500 group-hover:bg-red-600 text-white text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full transition-colors">
+                <span>{item.badge}</span>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 space-y-0.5">
+                <h3 class="font-headline font-bold uppercase text-xs sm:text-sm text-white group-hover:text-red-400 transition-colors">
+                  {item.servicio}
+                </h3>
+                <p class="text-[11px] text-neutral-300 line-clamp-1">
+                  {item.descripcion}
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div
+        id="taller"
+        class="scroll-mt-24 lg:col-span-5 lg:border-l lg:border-neutral-800 lg:pl-8 space-y-5"
+      >
+        <div class="space-y-2">
+          <span class="font-emblem text-red-500 text-[10px] tracking-widest uppercase block">
+            {seoKicker}
+          </span>
+          <h2 class="font-headline font-bold uppercase text-xl sm:text-2xl text-white leading-tight">
+            {seoTitle}
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            {seoParagraph}
+          </p>
+        </div>
+
+        <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-200">
+          {seoBullets.map((bullet) => (
+            <li class="flex items-start gap-2.5">
+              <svg
+                class="w-4 h-4 text-red-500 shrink-0 mt-0.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 space-y-3">
+          <p class="text-[10px] font-emblem uppercase tracking-wider text-red-500">
+            {marcasLabel}
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            {marcas.map((marca) => (
+              <span class="px-2.5 py-1 rounded-md bg-black/60 border border-neutral-800 text-[11px] font-medium text-neutral-200">
+                {marca}
+              </span>
+            ))}
+          </div>
+
+          <div class="pt-3 border-t border-neutral-800/80 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-neutral-300">{direccion}</span>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="seo_sidebar_maps"
+                class="text-red-500 hover:text-white font-semibold transition-colors shrink-0"
+              >
+                Cómo llegar ↗
+              </a>
+            </div>
+            <p class="text-[11px] text-neutral-400">{horariosCortos}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4B. PREGUNTAS FRECUENTES -->
+  {faqs.length > 0 && (
+    <section
+      data-track-section="service_faqs"
+      class="py-18 bg-[#0e0e13] border-t border-neutral-800/90"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="space-y-1.5 text-center">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Dudas Frecuentes
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Preguntas <span class="text-red-600">habituales</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#14141a] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 5. REDES Y SECCIONES RELACIONADAS -->
+  <section
+    id="redes"
+    data-track-section="service_channels"
+    class="scroll-mt-24 py-16 bg-[#0a0a0d] border-t border-neutral-800/90"
+  >
+    <div class="max-w-7xl mx-auto px-6 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1">
+          <span class="font-emblem text-red-500 text-[10px] tracking-widest uppercase block">
+            {redesKicker}
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Canales y{" "}
+            <span class="text-red-600">{redesHeadingHighlight}</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+          {redesSubtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {redesCards.map((card) => (
+          <a
+            href={card.href}
+            target={card.external ? "_blank" : undefined}
+            rel={card.external ? "noopener noreferrer" : undefined}
+            data-track-cta={!card.external ? "channel_card" : undefined}
+            class={`group rounded-2xl p-6 border hover:-translate-y-1 transition-all flex flex-col justify-between gap-5 ${
+              card.destacada
+                ? "bg-gradient-to-br from-red-950/35 to-[#121217] border-red-600/50 hover:border-red-500"
+                : "bg-[#121217] border-neutral-800 hover:border-red-600/70"
+            }`}
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
+                  card.destacada
+                    ? "bg-red-600 text-white shadow-lg shadow-red-600/30"
+                    : "bg-red-600/15 border border-red-600/35 text-red-500 group-hover:bg-red-600 group-hover:text-white"
+                }`}
+              >
+                {card.icono === "instagram" && (
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-1.4-.9c-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z" />
+                  </svg>
+                )}
+                {card.icono === "tiktok" && (
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                  </svg>
+                )}
+                {card.icono === "globe" && (
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                )}
+                {card.icono === "moto" && (
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle cx="5.5" cy="17.5" r="3.5" />
+                    <circle cx="18.5" cy="17.5" r="3.5" />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 6h3l2 5h-5l-3 6.5H8.5L11 11H7l-1.5 6.5"
+                    />
+                  </svg>
+                )}
+                {card.icono === "whatsapp" && (
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12.03 2a10 10 0 0 0-8.66 15l-1.3 4.74 4.86-1.27A10 10 0 1 0 12.03 2zm5.82 14.1c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-5-4.36-5.15-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.52.25.6.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.3.32-.13.62.17.3.78 1.28 1.67 2.08 1.15 1.02 2.11 1.34 2.41 1.49.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.07.13.07.73-.18 1.43z" />
+                  </svg>
+                )}
+              </span>
+              <span
+                class={
+                  card.destacada
+                    ? "text-red-400"
+                    : "text-neutral-500 group-hover:text-red-500 transition-colors"
+                }
+              >
+                {card.external ? "↗" : "→"}
+              </span>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="font-headline font-bold uppercase text-base text-white">
+                {card.titulo}
+              </h3>
+              <p
+                class={`text-xs leading-relaxed ${card.destacada ? "text-neutral-300" : "text-neutral-400"}`}
+              >
+                {card.descripcion}
+              </p>
+            </div>
+
+            <span
+              class={`text-xs font-semibold transition-colors ${card.destacada ? "text-white" : "text-red-500 group-hover:text-white"}`}
+            >
+              {card.linkLabel} →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BANNER CTA FINAL -->
+  <section
+    id={ctaId}
+    data-track-section="service_final_cta"
+    class="scroll-mt-24 relative overflow-hidden bg-[#08080b] border-y border-red-600/40"
+  >
+    <div class="absolute inset-0 z-0">
+      <img
+        src={ctaImage}
+        alt={ctaImageAlt}
+        loading="lazy"
+        class="w-full lg:w-[45%] h-full object-cover object-center opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#08080b]/75 via-[#08080b]/90 to-[#08080b]"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-16 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="text-center lg:text-left space-y-2 max-w-xl">
+        <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+          {ctaKicker}
+        </span>
+        <h2 class="font-headline font-bold text-3xl sm:text-4xl text-white tracking-tight">
+          {ctaTitlePrefix} <span class="text-red-600">{ctaTitleHighlight}</span>
+        </h2>
+        <p
+          class="text-xs sm:text-sm text-neutral-300 font-medium"
+          set:html={ctaTagline}
+        />
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-location="service_final_whatsapp"
+          class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-500 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-7 py-4 rounded-xl shadow-lg shadow-red-600/25 transition-all"
+        >
+          <span>WhatsApp {telefonoVisible}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track-location="service_final_maps"
+          class="inline-flex items-center gap-2 bg-[#141419] hover:bg-[#1c1c23] border border-neutral-700 text-neutral-200 hover:text-white font-headline text-xs uppercase tracking-wider px-5 py-4 rounded-xl transition-colors"
+        >
+          <span>Cómo llegar</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .clip-diagonal {
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 0% 100%);
+    }
+  </style>
+
+  <script define:vars={{ scrollOffset }}>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".video-card").forEach((card) => {
+        const video = card.querySelector(".video-hover");
+        if (video) {
+          card.addEventListener("mouseenter", () => {
+            video.play().catch(() => {});
+          });
+          card.addEventListener("mouseleave", () => {
+            video.pause();
+            video.currentTime = 0;
+          });
+        }
+      });
+
+      const nav = document.getElementById("motobox-nav");
+      document.querySelectorAll("[data-scroll-link]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href");
+          if (!href || !href.startsWith("#")) return;
+          const target = document.querySelector(href);
+          if (!target) return;
+
+          e.preventDefault();
+          const offset = nav ? nav.offsetHeight + 16 : scrollOffset;
+          const topPosition =
+            target.getBoundingClientRect().top + window.scrollY - offset;
+
+          window.scrollTo({
+            top: topPosition,
+            behavior: "smooth",
+          });
+
+          if (target.classList.contains("video-card")) {
+            target.classList.add(
+              "ring-2",
+              "ring-red-600",
+              "shadow-[0_0_35px_rgba(220,38,38,0.45)]",
+            );
+            setTimeout(() => {
+              target.classList.remove(
+                "ring-2",
+                "ring-red-600",
+                "shadow-[0_0_35px_rgba(220,38,38,0.45)]",
+              );
+            }, 1500);
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>

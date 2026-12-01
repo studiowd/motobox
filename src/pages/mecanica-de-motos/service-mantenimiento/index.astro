@@ -1,0 +1,495 @@
+---
+// src/pages/mecanica-de-motos/service-mantenimiento/index.astro
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import MotoBoxHeader from "../../../components/MotoBoxHeader.astro";
+import PreciosOrientativos from "../../../components/PreciosOrientativos.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../../utils/whatsapp";
+import { MOSTRAR_PRECIOS, PRECIOS_MOTO_SERVICE } from "../../../data/precios";
+
+const whatsappMecanica = getWhatsAppUrl("mecanica");
+const SITE_URL = "https://tallercanton.com.ar";
+
+const redes = {
+  instagram: "https://www.instagram.com/motoboxcanton/",
+  instagramReels: "https://www.instagram.com/motoboxcanton/reels/",
+  maps: "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  whatsapp: whatsappMecanica,
+  telefonoVisible: PHONE_LABELS.motobox,
+  direccion: "Centenera 908, Hurlingham, Buenos Aires",
+  horariosCortos: "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+};
+
+const bloquesService = [
+  {
+    numero: "01",
+    titulo: "Cambio de Aceite y Filtros",
+    subtitulo: "Lubricación certificada según viscosidad de manual",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar por cambio de aceite, filtros y service para mi moto (marca, modelo y km):",
+    ),
+    ctaLabel: "Consultar Service",
+    items: [
+      "Cambio de aceite sintético, semi-sintético o mineral según fabricante",
+      "Reemplazo de filtro de aceite (con arandela/o-ring), aire y nafta",
+      "Control de niveles de refrigerante, líquido de frenos y carga de batería",
+      "Inspección de retenes, mangueras, pérdidas y ajuste con torquímetro",
+    ],
+  },
+  {
+    numero: "02",
+    titulo: "Regulación de Válvulas y Afinación",
+    subtitulo: "Luz de válvulas, cuerpo de mariposa y distribución",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar por regulación de válvulas y afinación para mi moto:",
+    ),
+    ctaLabel: "Consultar Válvulas",
+    items: [
+      "Medición y ajuste preciso de luz de válvulas en frío (varilla, tornillo o pastilla)",
+      "Control de cadena de distribución, tensor y puesta a punto",
+      "Limpieza de cuerpo de mariposa / carburador y control de bujía",
+      "Arranque sereno, ralentí estable y consumo óptimo",
+    ],
+  },
+  {
+    numero: "03",
+    titulo: "Kit de Transmisión y Frenos",
+    subtitulo: "Cadena, corona, piñón, pastillas y purgado",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero consultar por kit de transmisión / frenos para mi moto:",
+    ),
+    ctaLabel: "Consultar Transmisión",
+    items: [
+      "Reemplazo de kit de transmisión (con o sin o-ring/x-ring) y alineación exacta",
+      "Desengrase profundo, lubricación específica y tensado con holgura correcta",
+      "Cambio de pastillas/zapatas, disco y renovación de líquido DOT",
+      "Revisión de tacos de maza, rulemanes de rueda y cable de embrague",
+    ],
+  },
+  {
+    numero: "04",
+    titulo: "Service Mayor y Pre-Viaje",
+    subtitulo: "Revisión integral para salir a la ruta con tranquilidad",
+    ctaHref: getWhatsAppUrl(
+      "mecanica",
+      "Hola Moto Box! Quiero coordinar un service mayor / revisión pre-viaje para mi moto:",
+    ),
+    ctaLabel: "Pedir Revisión Ruta",
+    items: [
+      "Chequeo de suspensión delantera/trasera, retenes de barral y dirección",
+      "Escaneo preventivo con JDiag M400 Pro y test de sistema de carga",
+      "Presupuesto claro de mano de obra e insumos antes de desarmar",
+      "Envío de videos por WhatsApp mostrando cada punto verificado",
+    ],
+  },
+];
+
+const guiaKilometraje = [
+  {
+    rango: "1.000 km / Inicial",
+    titulo: "Primer Service Post-Ablandamiento",
+    detalle:
+      "Primer cambio de aceite y filtro para retirar partículas de asentamiento, repaso de torque general, embrague, cadena y frenos.",
+  },
+  {
+    rango: "Cada 3.000 – 5.000 km",
+    titulo: "Service Periódico Urbano",
+    detalle:
+      "Renovación de aceite y filtros, limpieza y lubricación de transmisión, control de pastillas, fluidos, luces y carga eléctrica.",
+  },
+  {
+    rango: "Cada 10.000 – 15.000+ km",
+    titulo: "Service Mayor Programado",
+    detalle:
+      "Suma control/regulación de luz de válvulas, bujía, limpieza de cuerpo de mariposa, renovación de líquido de frenos y refrigerante.",
+  },
+];
+
+const faqs = [
+  {
+    pregunta: "¿Los valores publicados de service son definitivos?",
+    respuesta:
+      "Los precios publicados o enviados por WhatsApp son aproximados de referencia. El valor exacto se confirma con el modelo específico, los insumos elegidos y la revisión presencial de la moto con turno en el taller.",
+  },
+  {
+    pregunta: "¿Puedo llevar mis propios repuestos/aceite o los proveen en Moto Box?",
+    respuesta:
+      "Trabajamos de ambas maneras: podemos cotizarte el service completo con aceites y filtros de primera línea adecuados para tu motor, o instalar los insumos originales que ya tengas comprados.",
+  },
+  {
+    pregunta: "¿Resetean el testigo / llave de service en el tablero?",
+    respuesta:
+      "Sí. En los modelos con aviso electrónico en tablero o ECU realizamos la puesta a cero del intervalo de mantenimiento mediante procedimiento de fábrica o Scanner JDiag M400 Pro.",
+  },
+];
+
+const marcas = [
+  "Honda",
+  "Yamaha",
+  "Suzuki",
+  "Kawasaki",
+  "Bajaj",
+  "Benelli",
+  "Aprilia",
+  "KTM",
+  "BMW",
+  "Royal Enfield",
+  "CFMoto",
+  "Voge",
+  "Kymco",
+  "SYM",
+  "Hero",
+  "TVS",
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Service de Motos en Hurlingham: Aceite, Válvulas y Transmisión — Moto Box",
+    url: `${SITE_URL}/mecanica-de-motos/service-mantenimiento/`,
+    description:
+      "Service de motos en Hurlingham: cambio de aceite y filtros, regulación de válvulas, frenos y reemplazo de kit de transmisión con torquímetro en Moto Box.",
+    provider: {
+      "@type": "MotorcycleRepair",
+      name: "Moto Box — Taller Cantón",
+      telephone: "+54-11-2178-7278",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Centenera 908",
+        addressLocality: "Hurlingham",
+        addressRegion: "Buenos Aires",
+        addressCountry: "AR",
+      },
+    },
+    areaServed: [
+      "Hurlingham",
+      "Zona Oeste",
+      "Morón",
+      "El Palomar",
+      "Villa Tesei",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Moto Box",
+        item: `${SITE_URL}/mecanica-de-motos/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Service y Mantenimiento",
+        item: `${SITE_URL}/mecanica-de-motos/service-mantenimiento/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Service de Motos en Hurlingham: Aceite, Válvulas y Transmisión | Moto Box"
+  description="Service de motos en Hurlingham, Zona Oeste: cambio de aceite y filtros, regulación de válvulas, frenos y kit de transmisión con torquímetro. Consultá precios orientativos."
+  image="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp"
+  hideHeader={true}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+
+  <div class="bg-[#0a0a0c] text-white min-h-screen overflow-x-clip">
+    <MotoBoxHeader
+      currentPath="/mecanica-de-motos/service-mantenimiento/"
+      ctaLabel="Pedir Service"
+      ctaHref={redes.whatsapp}
+    />
+
+    <!-- 1. HERO UNIFICADO -->
+    <section
+      data-track-section="moto_service_hero"
+      class="relative py-18 md:py-22 overflow-hidden border-b border-neutral-800/90 bg-gradient-to-b from-[#131216] via-[#0c0c10] to-[#0a0a0c] bg-tech-grid"
+    >
+      <div class="pointer-events-none absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-red-600/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/35 text-red-400 font-emblem text-[10px] uppercase tracking-widest">
+            Moto Box • Mantenimiento Preventivo en Hurlingham
+          </span>
+
+          <h1 class="font-headline font-bold uppercase text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white">
+            SERVICE Y <br />
+            <span class="text-red-600">MANTENIMIENTO</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            Cuidamos la vida útil y seguridad de tu moto respetando intervalos y
+            pares de apriete de manual: cambio de aceite y filtros, regulación
+            de válvulas, frenos y kit de transmisión con seguimiento por video.
+          </p>
+
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <a
+              href={redes.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="moto_service_hero_wa"
+              class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+            >
+              <span>Coordinar Turno ({redes.telefonoVisible})</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            {MOSTRAR_PRECIOS && (
+              <a
+                href="#precios"
+                data-track-cta="moto_service_hero_prices"
+                class="inline-flex items-center gap-2 bg-[#141419] hover:bg-[#1c1c23] border border-neutral-700 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+              >
+                <span>Precios orientativos</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-neutral-800 bg-[#121217] shadow-2xl">
+            <img
+              src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp"
+              alt="Service y mantenimiento preventivo de motocicleta en Moto Box Hurlingham"
+              class="w-full h-64 object-cover"
+            />
+            <div class="p-5 space-y-2 border-t border-neutral-800">
+              <p class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+                Transparencia en cada cambio
+              </p>
+              <p class="text-xs text-neutral-300 leading-relaxed">
+                Te mostramos el estado de los componentes reemplazados y
+                confirmamos el presupuesto exacto revisando tu moto en sede.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TAREAS DE MANTENIMIENTO -->
+    <section
+      id="detalle-service"
+      data-track-section="moto_service_blocks"
+      class="scroll-mt-20 py-18 md:py-20 bg-[#0d0d11] border-b border-neutral-800/80"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-800 pb-5">
+          <div>
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Alcance por Sistema
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white mt-1">
+              Tareas de <span class="text-red-600">Mantenimiento</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Atención multimarca en Centenera 908, Hurlingham, con turno previo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {bloquesService.map((bloque) => (
+            <article class="card-industrial rounded-2xl p-6 sm:p-8 bg-[#121217] border-neutral-800 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-red-600/15 text-red-400 border border-red-600/30">
+                    {bloque.numero}
+                  </span>
+                  <span class="text-[11px] font-mono uppercase text-neutral-400">
+                    Moto Box
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-headline font-bold uppercase text-xl text-white">
+                    {bloque.titulo}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+                    {bloque.subtitulo}
+                  </p>
+                </div>
+
+                <ul class="space-y-2 text-xs sm:text-sm text-neutral-200">
+                  {bloque.items.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-red-500 font-bold mt-0.5">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <a
+                  href={bloque.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location={`moto_service_${bloque.numero}`}
+                  class="inline-flex items-center gap-2 bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/45 font-headline font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition-colors"
+                >
+                  <span>{bloque.ctaLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRECIOS ORIENTATIVOS SERVICE -->
+    <PreciosOrientativos
+      id="precios"
+      kicker="Referencias de Mano de Obra"
+      tituloPrefix="Precios"
+      tituloHighlight="Orientativos"
+      subtitulo="Valores aproximados de mantenimiento preventivo en Moto Box."
+      items={PRECIOS_MOTO_SERVICE}
+    />
+
+    <!-- 4. GUÍA ORIENTATIVA POR KILOMETRAJE -->
+    <section class="py-18 bg-[#0a0a0c] border-b border-neutral-800/80">
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="space-y-1.5">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Referencia Rápida
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            ¿Qué le toca a tu moto <span class="text-red-600">según los km</span>?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {guiaKilometraje.map((g) => (
+            <div class="rounded-2xl p-6 bg-[#121217] border border-neutral-800 space-y-2.5">
+              <span class="inline-block font-mono text-xs font-bold text-red-400 bg-red-600/15 border border-red-600/30 px-2.5 py-1 rounded">
+                {g.rango}
+              </span>
+              <h3 class="font-headline font-bold uppercase text-base text-white">
+                {g.titulo}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                {g.detalle}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="rounded-2xl p-6 bg-[#121217] border border-neutral-800 space-y-3">
+          <p class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+            Marcas habituales en service preventivo
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {marcas.map((marca) => (
+              <span class="px-3 py-1 rounded-md bg-black/50 border border-neutral-800 text-xs text-neutral-200">
+                {marca}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQS -->
+    <section
+      data-track-section="moto_service_faqs"
+      class="py-18 bg-[#0d0d11] border-b border-neutral-800/80"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Consultas Frecuentes
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Dudas sobre el <span class="text-red-600">Service</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#131319] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NAVEGACIÓN ENTRE SECCIONES -->
+    <section class="py-16 bg-[#0a0a0c]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a
+            href="/mecanica-de-motos/"
+            data-track-cta="subpage_to_hub"
+            class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600 transition-colors"
+          >
+            <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+              Inicio Moto Box
+            </span>
+            <span class="font-headline font-bold uppercase text-base text-white block mt-1">
+              Mecánica de Motos →
+            </span>
+          </a>
+          <a
+            href="/mecanica-de-motos/scanner-diagnostico-jdiag/"
+            data-track-cta="subpage_to_scanner"
+            class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600 transition-colors"
+          >
+            <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+              Diagnóstico Electrónico
+            </span>
+            <span class="font-headline font-bold uppercase text-base text-white block mt-1">
+              Scanner JDiag M400 Pro →
+            </span>
+          </a>
+          <a
+            href="/mecanica-de-motos/chapa-pintura-estetica/"
+            data-track-cta="subpage_to_pintura_moto"
+            class="p-5 rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600 transition-colors"
+          >
+            <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+              Atención Particular
+            </span>
+            <span class="font-headline font-bold uppercase text-base text-white block mt-1">
+              Pintura de Tanques y Caídas →
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

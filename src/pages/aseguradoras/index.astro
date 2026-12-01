@@ -1,0 +1,520 @@
+---
+// src/pages/aseguradoras/index.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../utils/whatsapp";
+
+const SITE_URL = "https://tallercanton.com.ar";
+const whatsappSeguros = getWhatsAppUrl("seguros");
+const whatsappTerceros = getWhatsAppUrl(
+  "seguros",
+  "Hola Taller Cantón! Necesito coordinar revisión presencial de mi auto para un presupuesto formal de reclamo de terceros.",
+);
+const whatsappFranquicia = getWhatsAppUrl(
+  "seguros",
+  "Hola Taller Cantón! Tengo póliza Todo Riesgo con franquicia en mi auto y quiero consultar para repararlo.",
+);
+const whatsappMotoParticular = getWhatsAppUrl(
+  "mecanica",
+  "Hola Moto Box! Quiero consultar de forma particular (sin seguro) por reparación estética y pintura de mi moto:",
+);
+const mapsUrl = "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A";
+
+const modalidades = [
+  {
+    codigo: "01",
+    tag: "Automóviles • Reclamo a otra compañía",
+    titulo: "Siniestros y Reclamos de Terceros",
+    descripcion:
+      "Confeccionamos presupuestos técnicos claros y desglosados (mano de obra de chapa, paños de pintura y repuestos) para presentar ante la aseguradora del tercero luego de revisar el vehículo.",
+    ctaLabel: "Consultar reclamo de terceros",
+    ctaHref: whatsappTerceros,
+    puntos: [
+      "Revisión presencial del auto para detallar daños reales sin omisiones",
+      "Desglose de piezas a reparar vs piezas a reemplazar",
+      "Respaldo documental si surgen daños internos ocultos al desarmar",
+    ],
+  },
+  {
+    codigo: "02",
+    tag: "Automóviles • Cobertura propia",
+    titulo: "Pólizas Todo Riesgo y Franquicias",
+    descripcion:
+      "Evaluamos los daños de tu auto, camioneta o SUV y coordinamos la reparación de carrocería e igualación de color original (Match Color) con garantía escrita.",
+    ctaLabel: "Consultar Todo Riesgo",
+    ctaHref: whatsappFranquicia,
+    puntos: [
+      "Inspección con turno en Centenera 908, Hurlingham",
+      "Pintura automotriz con materiales de primera línea y protección UV",
+      "Comparativa honesta si el arreglo cuesta menos que tu franquicia",
+    ],
+  },
+  {
+    codigo: "03",
+    tag: "Automóviles • Resolución directa",
+    titulo: "Daños Parciales y Particulares",
+    descripcion:
+      "Si preferís resolver un choque o raspón de forma particular sin demoras administrativas, te damos una idea aproximada por foto y cerramos el valor exacto en persona.",
+    ctaLabel: "Pedir estimado particular",
+    ctaHref: getWhatsAppUrl("chapa"),
+    puntos: [
+      "Orientación aproximada enviando 3 fotos por WhatsApp",
+      "Presupuesto definitivo con revisión presencial en el taller",
+      "Turnos programados para reducir los días de parada del vehículo",
+    ],
+  },
+];
+
+const guiaFotos = [
+  {
+    paso: "FOTO 01",
+    titulo: "Plano general del automóvil",
+    detalle:
+      "Tomá una foto de día a 2 o 3 metros donde se vea el sector chocado en relación con el resto del auto.",
+  },
+  {
+    paso: "FOTO 02",
+    titulo: "Vista oblicua en ángulo (45°)",
+    detalle:
+      "Ayuda a dimensionar de forma aproximada la profundidad del bollo y el descuadre entre puertas, guardabarros o paragolpes.",
+  },
+  {
+    paso: "TURNO PRESENCIAL",
+    titulo: "Inspección en taller para presupuesto exacto",
+    detalle:
+      "Las fotos sirven como primera referencia; para emitir un presupuesto preciso o presentar en compañías revisamos el auto presencialmente con turno.",
+  },
+];
+
+const etapasReparacion = [
+  {
+    numero: "01",
+    titulo: "Revisión presencial con turno",
+    descripcion:
+      "Relevamos en el taller las zonas afectadas, encuadres y soportes para definir con precisión las tareas y repuestos.",
+  },
+  {
+    numero: "02",
+    titulo: "Presupuesto formal / Aprobación",
+    descripcion:
+      "Entregamos el detalle técnico y, una vez aprobado o reunidos los repuestos, fijamos fecha firme de ingreso en Hurlingham.",
+  },
+  {
+    numero: "03",
+    titulo: "Carrocería y Match Color",
+    descripcion:
+      "Ejecutamos desabollado artesanal, nivelación de superficies e igualación exacta del código de pintura original.",
+  },
+  {
+    numero: "04",
+    titulo: "Control final y entrega",
+    descripcion:
+      "Revisamos luces entre paneles, ópticas, pulido de terminación y entregamos tu automóvil con garantía escrita.",
+  },
+];
+
+const faqs = [
+  {
+    pregunta: "¿Atienden motos por compañías de seguros?",
+    respuesta:
+      "No, por el momento no tomamos motocicletas con compañías aseguradoras ni gestionamos siniestros de seguros para motos. Sí realizamos todos los trabajos de pintura de tanques, reparación de cachas y estética por caída de forma particular (abonando directo el cliente en Moto Box).",
+  },
+  {
+    pregunta: "¿Hacen presupuestos definitivos solo por fotos de WhatsApp?",
+    respuesta:
+      "Por fotos brindamos únicamente una estimación aproximada y orientativa. Para emitir un presupuesto preciso —especialmente cuando se presenta ante una aseguradora o reclamo de terceros— es indispensable revisar el automóvil de forma presencial con turno previo.",
+  },
+  {
+    pregunta: "¿Qué pasa si al desarmar un paragolpes aparece un alma o soporte roto?",
+    respuesta:
+      "Documentamos con fotografías y videos las piezas internas dañadas (almas, absorbedores, soportes de óptica) para respaldar una ampliación ante la compañía aseguradora o informarte antes de avanzar.",
+  },
+  {
+    pregunta: "¿Conviene usar la franquicia del Todo Riesgo o reparar particular?",
+    respuesta:
+      "Al revisar el auto en el taller te indicamos el valor real de la reparación; si está por debajo o muy cerca del monto de tu franquicia, suele convenirte resolverlo de manera particular sin trámites.",
+  },
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoBodyShop",
+    name: "Taller Cantón — Chapa y Pintura para Seguros de Autos en Hurlingham",
+    url: `${SITE_URL}/aseguradoras/`,
+    description:
+      "Presupuestos de chapa y pintura para seguros de automóviles, reclamos de terceros y pólizas Todo Riesgo en Hurlingham, Zona Oeste. Revisión presencial con turno.",
+    telephone: "+54-11-3341-9375",
+    hasMap: mapsUrl,
+    image:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Centenera 908",
+      addressLocality: "Hurlingham",
+      addressRegion: "Buenos Aires",
+      addressCountry: "AR",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Siniestros y Seguros",
+        item: `${SITE_URL}/aseguradoras/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Presupuestos de Chapa y Pintura para Seguros en Hurlingham | Taller Cantón"
+  description="Reparación de choques y presupuestos de chapa y pintura para seguros de autos, reclamos de terceros y franquicias Todo Riesgo en Hurlingham, Zona Oeste."
+  image="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+
+  <div class="bg-[#0a0a0c] text-neutral-100 overflow-x-clip">
+    <!-- 1. HERO SINIESTROS Y ASEGURADORAS (EXCLUSIVO AUTOMÓVILES) -->
+    <section
+      data-track-section="seguros_hero"
+      class="relative py-16 lg:py-24 border-b border-neutral-800/90 bg-gradient-to-b from-[#131115] via-[#0c0c10] to-[#0a0a0c] bg-tech-grid overflow-hidden"
+    >
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-red-600/10 blur-[130px]"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/35 text-red-400 text-[10px] font-emblem uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span>Automotores • Terceros • Todo Riesgo • Hurlingham</span>
+          </div>
+
+          <h1 class="font-headline font-bold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02] text-white">
+            Siniestros y <span class="text-red-600">Seguros de Autos</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            Evaluamos daños por choques en automóviles, armamos{" "}
+            <strong class="text-white">
+              presupuestos técnicos para reclamos de terceros o pólizas Todo Riesgo
+            </strong>{" "}
+            y ejecutamos la reparación de chapa y pintura Match Color en Centenera
+            908, Hurlingham.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href={whatsappSeguros}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="seguros_hero_wa"
+              class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl shadow-lg shadow-red-600/25 transition-all"
+            >
+              <span>Coordinar revisión por WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="#modalidades"
+              data-track-cta="seguros_hero_modalidades"
+              class="inline-flex items-center gap-2 bg-[#141419] hover:bg-[#1b1b22] border border-neutral-700 text-neutral-200 font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+            >
+              <span>Ver modalidades</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <!-- Aviso claro sobre motos y seguros -->
+          <div class="rounded-xl p-4 bg-[#141216] border border-neutral-800 text-xs text-neutral-300 leading-relaxed max-w-2xl">
+            <strong class="text-white">Aclaración sobre motocicletas:</strong>{" "}
+            Por el momento <strong class="text-red-400">no atendemos motos con compañías de seguros</strong>. Los trabajos de pintura, cachas, tanques y estética de motos se realizan únicamente de forma particular abonando el cliente.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden bg-[#121217] border border-neutral-800 shadow-2xl">
+            <div class="aspect-[16/10] relative overflow-hidden bg-neutral-950">
+              <img
+                src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg"
+                alt="Evaluación y reparación de siniestros automotores en Taller Cantón"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121217] via-transparent to-black/20"></div>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-emblem uppercase tracking-widest text-red-500 text-[10px]">
+                  Presupuesto Preciso Presencial
+                </span>
+                <span class="text-neutral-400">Con turno previo</span>
+              </div>
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Por fotos damos una referencia aproximada; en el taller revisamos
+                encuadres y piezas internas para entregarte un presupuesto exacto.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COBERTURAS Y CASOS DE AUTOMÓVILES -->
+    <section
+      id="modalidades"
+      data-track-section="seguros_modalidades"
+      class="scroll-mt-24 py-20 bg-[#0d0d11] border-b border-neutral-800/90"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Automóviles, SUVs y Pick-ups
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+              Modalidades de <span class="text-red-600">atención</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Adaptamos la documentación técnica según presentes reclamo en otra
+            compañía, uses tu póliza o repares de modo particular.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {modalidades.map((item) => (
+            <article class="card-industrial rounded-2xl p-6 sm:p-7 bg-[#121217] border-neutral-800 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-red-600/15 text-red-400 border border-red-600/30">
+                    {item.codigo}
+                  </span>
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 text-right">
+                    {item.tag}
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <h3 class="font-headline font-bold uppercase text-lg text-white">
+                    {item.titulo}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                    {item.descripcion}
+                  </p>
+                </div>
+
+                <ul class="space-y-2 text-xs sm:text-sm text-neutral-200 pt-1">
+                  {item.puntos.map((p) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-red-500 font-bold mt-0.5">✓</span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <a
+                  href={item.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-location={`seguros_card_${item.codigo}`}
+                  class="inline-flex items-center justify-between w-full bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-600/45 font-headline text-xs uppercase tracking-wider px-4 py-3 rounded-xl transition-colors"
+                >
+                  <span>{item.ctaLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Bloque informativo claro para clientes con motos -->
+        <div class="rounded-2xl p-6 sm:p-8 bg-[#121217] border border-neutral-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-neutral-400 block">
+              ¿Consultás por una caída de moto?
+            </span>
+            <h3 class="font-headline font-bold uppercase text-lg sm:text-xl text-white">
+              Estética y pintura de motos solo de forma particular
+            </h3>
+            <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              No trabajamos con aseguradoras de motos por ahora, pero sí
+              reparamos y pintamos tanques, cachas y plásticos abonando de manera
+              particular en Moto Box.
+            </p>
+          </div>
+          <a
+            href={whatsappMotoParticular}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="seguros_moto_particular_wa"
+            class="inline-flex items-center gap-2 bg-[#1a1a22] hover:bg-white text-white hover:text-neutral-950 border border-neutral-700 font-headline font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shrink-0 transition-colors"
+          >
+            <span>Cotizar moto particular</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GUÍA PRÁCTICA: ORIENTACIÓN POR FOTOS + TURNO PRESENCIAL -->
+    <section
+      id="guia-fotos"
+      data-track-section="seguros_guia"
+      class="scroll-mt-24 py-20 bg-[#0a0a0c] border-b border-neutral-800/90"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Cómo Iniciar la Evaluación
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+              Fotos orientativas y <span class="text-red-600">revisión en sede</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Empezá enviándonos fotos para orientarte y agendemos un turno corto
+            para el presupuesto definitivo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {guiaFotos.map((g) => (
+            <div class="rounded-2xl p-6 bg-[#121217] border border-neutral-800 space-y-3">
+              <span class="inline-block font-mono text-xs font-bold text-red-400 bg-red-600/10 border border-red-600/25 px-2.5 py-1 rounded">
+                {g.paso}
+              </span>
+              <h3 class="font-headline font-bold uppercase text-base text-white">
+                {g.titulo}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                {g.detalle}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ETAPAS DEL PROCESO -->
+    <section
+      id="proceso"
+      data-track-section="seguros_proceso"
+      class="scroll-mt-24 py-20 bg-[#0e0e13] border-b border-neutral-800/90"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="space-y-1.5">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Circuito Técnico
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Del ingreso a la <span class="text-red-600">entrega con garantía</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {etapasReparacion.map((etapa) => (
+            <div class="rounded-2xl p-6 bg-[#14141a] border border-neutral-800 space-y-2.5">
+              <span class="font-mono text-xs font-bold text-red-500 block">
+                ETAPA {etapa.numero}
+              </span>
+              <h3 class="font-headline uppercase text-sm sm:text-base text-white">
+                {etapa.titulo}
+              </h3>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                {etapa.descripcion}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PREGUNTAS FRECUENTES DE SEGUROS -->
+    <section
+      data-track-section="seguros_faqs"
+      class="py-20 bg-[#0a0a0c] border-b border-neutral-800/90"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Dudas sobre Siniestros
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+            Preguntas <span class="text-red-600">frecuentes</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#121217] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA FINAL -->
+    <section data-track-section="seguros_final_cta" class="py-18 bg-[#121217]">
+      <div class="max-w-5xl mx-auto px-6 text-center space-y-5">
+        <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+          Taller Cantón • Centenera 908, Hurlingham
+        </span>
+        <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+          ¿Tu auto tuvo un siniestro?
+        </h2>
+        <p class="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto leading-relaxed">
+          Escribinos al <strong class="text-white">{PHONE_LABELS.taller}</strong>{" "}
+          para una primera orientación y coordinar turno de revisión presencial.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3.5">
+          <a
+            href={whatsappSeguros}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="seguros_final_wa"
+            class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-7 py-4 rounded-xl shadow-lg shadow-red-600/25 transition-all"
+          >
+            <span>Escribir por WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="/chapa-y-pintura/"
+            data-track-cta="seguros_to_chapa"
+            class="inline-flex items-center gap-2 bg-[#1a1a22] hover:bg-[#22222c] border border-neutral-700 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+          >
+            <span>Ver Chapa y Pintura</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

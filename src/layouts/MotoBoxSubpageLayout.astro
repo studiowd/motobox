@@ -1,0 +1,22 @@
+---
+// src/layouts/MotoBoxSubpageLayout.astro
+import ServicePageLayout, {
+  type Props as ServicePageProps,
+} from "./ServicePageLayout.astro";
+import MotoBoxHeader from "../components/MotoBoxHeader.astro";
+
+export interface Props extends ServicePageProps {
+  currentPath: string;
+}
+
+const { currentPath, ...serviceProps } = Astro.props;
+---
+
+<ServicePageLayout {...serviceProps} hideHeader={true} scrollOffset={84}>
+  <MotoBoxHeader
+    slot="subnav"
+    currentPath={currentPath}
+    ctaLabel="Pedir Turno"
+    ctaHref={`#${serviceProps.ctaId}`}
+  />
+</ServicePageLayout>

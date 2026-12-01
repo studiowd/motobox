@@ -1,0 +1,454 @@
+---
+// src/pages/terminacion-estetica/index.astro
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PreciosOrientativos from "../../components/PreciosOrientativos.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../../utils/whatsapp";
+import { PRECIOS_ESTETICA } from "../../data/precios";
+
+const SITE_URL = "https://tallercanton.com.ar";
+const whatsappEstetica = getWhatsAppUrl("estetica");
+const whatsappEsteticaMoto = getWhatsAppUrl(
+  "mecanica",
+  "Hola Moto Box! Quiero consultar de forma particular por pulido y terminación estética para mi moto:",
+);
+
+const tratamientos = [
+  {
+    numero: "01",
+    audiencia: "Automotores",
+    titulo: "Corrección de Laca y Pulido Técnico",
+    subtitulo: "Eliminación de marcas de lavado, swirls y opacidad",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdasdad.webp",
+    ctaHref: getWhatsAppUrl(
+      "estetica",
+      "Hola Taller Cantón! Quiero consultar por corrección de laca y pulido para mi auto.",
+    ),
+    ctaLabel: "Consultar Pulido Auto",
+    items: [
+      "Descontaminado previo de barniz para trabajar sobre superficie limpia",
+      "Pulido por etapas según dureza y espesor de la laca original",
+      "Atenuación de micro-rayas, hologramas y roces superficiales",
+      "Recuperación de profundidad y reflejo en tonos oscuros y perlados",
+    ],
+  },
+  {
+    numero: "02",
+    audiencia: "Protección Exterior",
+    titulo: "Abrillantado y Sellado Protector",
+    subtitulo: "Brillo profundo, repelencia al agua y filtro UV",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+    ctaHref: getWhatsAppUrl(
+      "estetica",
+      "Hola Taller Cantón! Quiero consultar por abrillantado y sellado de pintura.",
+    ),
+    ctaLabel: "Consultar Abrillantado",
+    items: [
+      "Abrillantado de realce ideal para unidades seminuevas o pre-venta",
+      "Selladores sintéticos/acrílicos de alta durabilidad contra rayos UV",
+      "Menor adherencia de suciedad, resina y marcas de agua",
+      "Recomendaciones simples para mantener el brillo en cada lavado",
+    ],
+  },
+  {
+    numero: "03",
+    audiencia: "Seguridad Visual & Detalle",
+    titulo: "Restauración y Pulido de Ópticas",
+    subtitulo: "Transparencia, mejor iluminación nocturna y estética frontal",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdaj3.webp",
+    ctaHref: getWhatsAppUrl(
+      "estetica",
+      "Hola Taller Cantón! Quiero consultar por restauración y pulido de ópticas.",
+    ),
+    ctaLabel: "Consultar Ópticas",
+    items: [
+      "Lijado progresivo y pulido técnico de policarbonato opaco o amarillento",
+      "Recuperación inmediata del haz lumínico y presencia del vehículo",
+      "Sellado UV para evitar que vuelvan a opacarse prematuramente",
+      "Acondicionado de molduras y plásticos exteriores",
+    ],
+  },
+  {
+    numero: "04",
+    audiencia: "Moto Box • Atención Particular",
+    titulo: "Pulido, Estética y Pintura de Motos",
+    subtitulo: "Tanques, carenados, acrílicos y preparación de unidades",
+    imagen:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+    ctaHref: whatsappEsteticaMoto,
+    ctaLabel: "Consultar Estética Moto",
+    items: [
+      "Pulido de tanques marcados por roce de campera, rodillas o lavado",
+      "Corrección de parabrisas, burbujas acrílicas y carenados",
+      "Retoques y pintura de cachas o raspones de forma particular",
+      "Posibilidad de combinar con service preventivo en Moto Box",
+    ],
+  },
+];
+
+const cuandoConviene = [
+  {
+    titulo: "Preparación para la venta",
+    detalle:
+      "Un abrillantado y restauración de ópticas levanta notablemente la presencia del auto o moto y defiende mejor su precio.",
+  },
+  {
+    titulo: "Vehículo recién comprado",
+    detalle:
+      "Eliminamos marcas de lavaderos automáticos del dueño anterior y dejamos la pintura protegida desde el primer día.",
+  },
+  {
+    titulo: "Roces con transferencia de pintura",
+    detalle:
+      "Muchos roces de estacionamiento salen mediante lijado fino al agua y pulido técnico sin necesidad de repintar todo el paño.",
+  },
+];
+
+const faqs = [
+  {
+    pregunta: "¿Cómo sé si un rayón sale con pulido o necesita pintura?",
+    respuesta:
+      "Si al pasar suavemente la uña sobre el rayón no se traba, suele estar en la capa superficial de barniz y mejora con corrección y pulido. De todas formas, el diagnóstico exacto y el presupuesto definitivo los confirmamos viendo el vehículo en persona en el taller.",
+  },
+  {
+    pregunta: "¿Los valores que pasan por WhatsApp son exactos?",
+    respuesta:
+      "Son aproximados y orientativos según segmento y fotos. Con turno presencial en Centenera 908 evaluamos el estado real de la laca bajo iluminación técnica para pasarte el valor exacto.",
+  },
+  {
+    pregunta: "¿Cuánto demora una restauración de ópticas o un abrillantado?",
+    respuesta:
+      "La restauración de ópticas se realiza en el día con turno coordinado. Un abrillantado o corrección integral de carrocería demanda entre 1 y 2 jornadas hábiles.",
+  },
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Pulido, Abrillantado y Restauración de Ópticas en Hurlingham — Taller Cantón",
+    url: `${SITE_URL}/terminacion-estetica/`,
+    description:
+      "Pulido de pintura, abrillantado, corrección de laca, restauración de ópticas y terminación estética para autos y motos en Hurlingham, Zona Oeste.",
+    provider: {
+      "@type": "AutoBodyShop",
+      name: "Taller Cantón",
+      telephone: "+54-11-3341-9375",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Centenera 908",
+        addressLocality: "Hurlingham",
+        addressRegion: "Buenos Aires",
+        addressCountry: "AR",
+      },
+    },
+    areaServed: ["Hurlingham", "Zona Oeste", "Morón", "Castelar", "Ituzaingó"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Terminación y Estética",
+        item: `${SITE_URL}/terminacion-estetica/`,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: { "@type": "Answer", text: f.respuesta },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Pulido, Abrillantado y Ópticas de Autos y Motos en Hurlingham | Taller Cantón"
+  description="Pulido de pintura, corrección de laca, abrillantado, restauración de ópticas y estética vehicular para autos y motos en Hurlingham, Zona Oeste. Precios orientativos."
+  image="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdasdad.webp"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+
+  <div class="bg-[#0a0a0c] text-neutral-100 overflow-x-clip">
+    <!-- 1. HERO ESTÉTICA Y TERMINACIÓN -->
+    <section
+      data-track-section="estetica_hero"
+      class="relative py-16 lg:py-24 border-b border-neutral-800/90 bg-gradient-to-b from-[#141217] via-[#0c0c10] to-[#0a0a0c] bg-tech-grid overflow-hidden"
+    >
+      <div class="pointer-events-none absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-red-600/10 blur-[130px]"></div>
+
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/15 border border-red-600/35 text-red-400 text-[10px] font-emblem uppercase tracking-widest">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span>Autos &amp; Motos • Centenera 908, Hurlingham</span>
+          </div>
+
+          <h1 class="font-headline font-bold uppercase text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02] text-white">
+            Pulido y <span class="text-red-600">Terminación Estética</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-2xl">
+            Recuperamos el brillo profundo de la pintura, corregimos micro-rayas
+            superficiales y restauramos ópticas opacas con criterio de taller de
+            pintura: cuidamos el espesor del barniz original y combinamos con
+            retoque técnico cuando hace falta.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href={whatsappEstetica}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="estetica_hero_autos"
+              class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl shadow-lg shadow-red-600/25 transition-all"
+            >
+              <span>Consultar estética auto</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href={whatsappEsteticaMoto}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="estetica_hero_motos"
+              class="inline-flex items-center gap-2.5 bg-[#17171e] hover:bg-neutral-800 border border-neutral-700 hover:border-red-500/70 text-white font-headline text-xs sm:text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-all"
+            >
+              <span>Consultar estética moto</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden bg-[#121217] border border-neutral-800 shadow-2xl">
+            <div class="aspect-[16/10] relative overflow-hidden bg-neutral-950">
+              <img
+                src="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdasdad.webp"
+                alt="Pulido y terminación estética de pintura en Taller Cantón"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121217] via-transparent to-black/20"></div>
+            </div>
+            <div class="p-6 space-y-2">
+              <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+                Evaluación Honesta en el Taller
+              </span>
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Revisamos la unidad presencialmente para indicarte con exactitud
+                qué defectos salen con pulido y cuáles requieren pintura.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TRATAMIENTOS Y ALCANCE -->
+    <section
+      data-track-section="estetica_tratamientos"
+      class="py-20 bg-[#0d0d11] border-b border-neutral-800/90"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+              Servicios de Detalle
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+              Tratamientos de <span class="text-red-600">Superficie y Brillo</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Procesos adaptados al estado real del barniz en automóviles,
+            camionetas y motocicletas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {tratamientos.map((item) => {
+            const isMoto = item.numero === "04";
+            return (
+              <article class="group rounded-2xl overflow-hidden bg-[#121217] border border-neutral-800 hover:border-red-600/60 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[16/9] relative overflow-hidden bg-neutral-950">
+                    <img
+                      src={item.imagen}
+                      alt={item.titulo}
+                      loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#121217] via-[#121217]/30 to-transparent"></div>
+                    <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider bg-black/80 border border-white/15 text-neutral-200 backdrop-blur-sm">
+                      {item.numero} • {item.audiencia}
+                    </span>
+                  </div>
+
+                  <div class="p-6 space-y-4">
+                    <div>
+                      <h3 class="font-headline font-bold uppercase text-lg sm:text-xl text-white">
+                        {item.titulo}
+                      </h3>
+                      <p class="text-xs text-neutral-400 mt-1">
+                        {item.subtitulo}
+                      </p>
+                    </div>
+
+                    <ul class="space-y-2 text-xs sm:text-sm text-neutral-200">
+                      {item.items.map((pt) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="text-red-500 font-bold mt-0.5">✓</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="px-6 pb-6">
+                  <a
+                    href={item.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-location={`estetica_card_${item.numero}`}
+                    class={`inline-flex items-center gap-2 font-headline text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition-colors ${
+                      isMoto
+                        ? "bg-white hover:bg-neutral-200 text-neutral-950 font-bold"
+                        : "bg-red-600 hover:bg-red-500 text-white"
+                    }`}
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRECIOS ORIENTATIVOS -->
+    <PreciosOrientativos
+      id="precios"
+      subtitulo="Referencias aproximadas para pulido de ópticas, abrillantado y corrección de laca."
+      items={PRECIOS_ESTETICA}
+    />
+
+    <!-- 4. CASOS IDEALES -->
+    <section class="py-18 bg-[#0a0a0c] border-b border-neutral-800/90">
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="space-y-1.5">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Aplicaciones Frecuentes
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            ¿Cuándo hace la diferencia?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {cuandoConviene.map((c, i) => (
+            <div class="card-industrial rounded-2xl p-6 bg-[#121217] border-neutral-800 space-y-2">
+              <span class="font-mono text-xs font-bold text-red-500 block">
+                0{i + 1}
+              </span>
+              <h3 class="font-headline font-bold uppercase text-base text-white">
+                {c.titulo}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                {c.detalle}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQS -->
+    <section
+      data-track-section="estetica_faqs"
+      class="py-18 bg-[#0d0d11] border-b border-neutral-800/90"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="text-center space-y-2">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            Consultas Habituales
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+            Preguntas <span class="text-red-600">frecuentes</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#131319] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CTA FINAL -->
+    <section data-track-section="estetica_final_cta" class="py-18 bg-[#121217]">
+      <div class="max-w-5xl mx-auto px-6 text-center space-y-5">
+        <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+          Taller Cantón • Centenera 908, Hurlingham
+        </span>
+        <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+          Coordiná una revisión de la pintura de tu vehículo
+        </h2>
+        <p class="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto leading-relaxed">
+          Mandanos fotos para una orientación aproximada o acercate con turno
+          previo para definir el presupuesto exacto. Autos:{" "}
+          <strong class="text-white">{PHONE_LABELS.taller}</strong> • Motos:{" "}
+          <strong class="text-white">{PHONE_LABELS.motobox}</strong>.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3.5">
+          <a
+            href={whatsappEstetica}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="estetica_final_autos"
+            class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-headline text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+          >
+            <span>WhatsApp Estética Autos</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={whatsappEsteticaMoto}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="estetica_final_motos"
+            class="inline-flex items-center gap-2 bg-white hover:bg-neutral-200 text-neutral-950 font-headline font-bold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
+          >
+            <span>WhatsApp Estética Motos</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

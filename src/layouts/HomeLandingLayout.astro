@@ -1,0 +1,844 @@
+---
+// src/layouts/HomeLandingLayout.astro
+import BaseLayout from "./BaseLayout.astro";
+import PreciosOrientativos from "../components/PreciosOrientativos.astro";
+import { MOSTRAR_PRECIOS, type PrecioServicio } from "../data/precios";
+
+export interface DivisionCard {
+  numero: string;
+  kicker: string;
+  titulo: string;
+  descripcion: string;
+  imagen: string;
+  imagenAlt: string;
+  poster: string;
+  video: string;
+  pageHref: string;
+  pageLabel: string;
+  phoneHref?: string;
+  phoneLabel?: string;
+  whatsappHref: string;
+  whatsappLabel: string;
+  highlights: string[];
+}
+
+export interface DestacadoItem {
+  numero: string;
+  area: string;
+  titulo: string;
+  detalle: string;
+  href: string;
+  imagen: string;
+  imagenAlt: string;
+  icono: "chapa" | "pintura" | "seguros" | "motos" | "scanner" | "estetica";
+}
+
+export interface PasoItem {
+  numero: string;
+  titulo: string;
+  descripcion: string;
+}
+
+export interface FaqItem {
+  pregunta: string;
+  respuesta: string;
+}
+
+export interface ReelItem {
+  servicio: string;
+  descripcion: string;
+  src: string;
+  alt: string;
+  reelUrl: string;
+  badge: string;
+}
+
+export interface QuickPageLink {
+  label: string;
+  href: string;
+  tag?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  seoSchema?: Record<string, unknown> | Record<string, unknown>[];
+  heroBadge: string;
+  heroTitleLine1: string;
+  heroTitleHighlight: string;
+  heroHeadingSecondary: string;
+  heroSubtitle: string;
+  heroVideoPoster: string;
+  heroVideoSrc: string;
+  primaryCtaHref: string;
+  primaryCtaLabel: string;
+  secondaryCtaHref: string;
+  secondaryCtaLabel: string;
+  quickLinks?: QuickPageLink[];
+  chapaPhoneHref?: string;
+  chapaPhoneLabel?: string;
+  chapaWhatsappHref?: string;
+  motoPhoneHref?: string;
+  motoPhoneLabel?: string;
+  motoWhatsappHref?: string;
+  divisiones?: DivisionCard[];
+  capacidadesKicker?: string;
+  capacidadesTitlePrefix?: string;
+  capacidadesTitleHighlight?: string;
+  capacidadesSubtitle?: string;
+  destacados?: DestacadoItem[];
+  preciosDestacados?: PrecioServicio[];
+  pasos?: PasoItem[];
+  faqs?: FaqItem[];
+  trabajos?: ReelItem[];
+  direccion?: string;
+  horarios?: string;
+  mapsUrl?: string;
+  mapEmbedUrl?: string;
+  telefonoVisible?: string;
+  whatsappGeneralHref?: string;
+  finalCtaImage?: string;
+  finalCtaImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  seoSchema = {},
+  heroBadge,
+  heroTitleLine1,
+  heroTitleHighlight,
+  heroHeadingSecondary,
+  heroSubtitle,
+  heroVideoPoster,
+  heroVideoSrc,
+  primaryCtaHref,
+  primaryCtaLabel,
+  secondaryCtaHref,
+  secondaryCtaLabel,
+  quickLinks = [],
+  chapaWhatsappHref,
+  motoWhatsappHref,
+  divisiones = [],
+  capacidadesKicker = "Servicios Principales",
+  capacidadesTitlePrefix = "Qué resolvemos en",
+  capacidadesTitleHighlight = "El Taller",
+  capacidadesSubtitle = "Diagnóstico claro, ajuste controlado y entrega cuidada.",
+  destacados = [],
+  preciosDestacados = [],
+  pasos = [],
+  faqs = [],
+  trabajos = [],
+  direccion = "Centenera 908, Hurlingham, Buenos Aires",
+  horarios = "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+  mapsUrl = "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  mapEmbedUrl = "https://www.google.com/maps?q=Centenera%20908%20Hurlingham&output=embed",
+  telefonoVisible = "11 3341-9375",
+  whatsappGeneralHref = "https://wa.me/5491133419375",
+  finalCtaImage = "",
+  finalCtaImageAlt = "Taller Cantón y Moto Box en Hurlingham",
+} = Astro.props;
+
+const primerDestacado = destacados[0];
+---
+
+<BaseLayout title={title} description={description} image={heroVideoPoster}>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(seoSchema)}
+  />
+
+  <div class="bg-[#0a0a0c] text-neutral-100 overflow-x-clip">
+    <!-- 1. HERO SPLIT INDUSTRIAL LIMPIO -->
+    <section
+      id="inicio"
+      data-track-section="home_hero"
+      class="relative border-b border-neutral-800/90 bg-gradient-to-b from-[#121216] via-[#0c0c10] to-[#0a0a0c] bg-tech-grid overflow-hidden"
+    >
+      <div class="pointer-events-none absolute -top-28 -left-28 w-96 h-96 rounded-full bg-red-600/10 blur-[120px]"></div>
+
+      <div class="max-w-7xl mx-auto px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+        <!-- Columna izquierda -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-600/30 text-red-400 text-[11px] font-emblem uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span>{heroBadge}</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <h1 class="font-headline font-bold uppercase text-4xl sm:text-6xl tracking-tight leading-[1.02] text-white">
+              {heroTitleLine1}{" "}
+              <span class="text-red-600">{heroTitleHighlight}</span>
+            </h1>
+            <p class="text-sm sm:text-base font-semibold text-neutral-200 tracking-wide">
+              {heroHeadingSecondary}
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
+            {heroSubtitle}
+          </p>
+
+          <!-- CTAs directos diferenciados -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={chapaWhatsappHref || primaryCtaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="hero_cta_autos"
+              class="inline-flex items-center gap-2.5 bg-red-600 hover:bg-red-500 text-white font-headline text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl shadow-lg shadow-red-600/25 transition-all"
+            >
+              <span>Cotizar Auto / Chapa</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            {motoWhatsappHref ? (
+              <a
+                href={motoWhatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-location="hero_cta_motos"
+                class="inline-flex items-center gap-2.5 bg-[#17171d] hover:bg-neutral-800 border border-neutral-700 hover:border-red-500/70 text-white font-headline text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all"
+              >
+                <span>Turno Moto Box</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <a
+                href={secondaryCtaHref || "#divisiones"}
+                class="inline-flex items-center gap-2 bg-[#151519] hover:bg-[#1d1d22] border border-neutral-700 text-neutral-100 font-headline text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors"
+              >
+                <span>{secondaryCtaLabel || "Ver divisiones"}</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
+
+            {MOSTRAR_PRECIOS && preciosDestacados.length > 0 && (
+              <a
+                href="#precios"
+                data-track-cta="hero_to_prices"
+                class="inline-flex items-center gap-1.5 text-xs font-headline uppercase tracking-wider text-neutral-300 hover:text-white px-2 py-2 transition-colors"
+              >
+                <span>Ver precios aprox.</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
+          </div>
+
+          <!-- Accesos rápidos a las páginas clave -->
+          {quickLinks.length > 0 && (
+            <div class="pt-3 space-y-2">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 block">
+                Especialidades del taller
+              </span>
+              <div class="flex flex-wrap gap-2">
+                {quickLinks.map((ql) => (
+                  <a
+                    href={ql.href}
+                    data-track-nav="hero_quicklink"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs bg-[#121216] border border-neutral-800 hover:border-red-600/60 text-neutral-200 hover:text-white transition-all"
+                  >
+                    <span>{ql.label}</span>
+                    {ql.tag && (
+                      <span class="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/8 text-neutral-300">
+                        {ql.tag}
+                      </span>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div class="pt-4 border-t border-neutral-800/80 flex flex-wrap gap-x-5 gap-y-2 text-xs text-neutral-400">
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="hero_address"
+              class="hover:text-white transition-colors flex items-center gap-1.5"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
+              <span>{direccion}</span>
+            </a>
+            <span class="text-neutral-700 hidden sm:inline">•</span>
+            <span>{horarios}</span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Monitor de taller en video -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden bg-[#121217] border border-neutral-800 shadow-2xl">
+            <div class="aspect-[16/10] relative overflow-hidden bg-neutral-950">
+              <video
+                class="w-full h-full object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster={heroVideoPoster}
+              >
+                <source src={heroVideoSrc} type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d11] via-transparent to-black/25 pointer-events-none"></div>
+              <div class="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-mono uppercase tracking-wider text-neutral-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Autos y Motos en la misma dirección</span>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-[#101015] border-t border-neutral-800 grid grid-cols-3 gap-3 sm:gap-4 text-left">
+              <div>
+                <p class="text-[10px] font-mono uppercase text-red-500">
+                  Chapa y Pintura
+                </p>
+                <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">
+                  Match Color OEM
+                </p>
+              </div>
+              <div class="border-l border-neutral-800 pl-3 sm:pl-4">
+                <p class="text-[10px] font-mono uppercase text-neutral-300">
+                  Moto Box
+                </p>
+                <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">
+                  Scanner JDiag M400
+                </p>
+              </div>
+              <div class="border-l border-neutral-800 pl-3 sm:pl-4">
+                <p class="text-[10px] font-mono uppercase text-amber-400">
+                  Google Maps
+                </p>
+                <p class="text-xs sm:text-sm font-semibold text-white mt-0.5">
+                  5.0 ★ en Hurlingham
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DIVISIONES ESPECIALIZADAS -->
+    <section
+      id="divisiones"
+      data-track-section="home_divisions"
+      class="scroll-mt-20 py-20 border-b border-neutral-800/90 bg-[#0d0d11]"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[11px] font-emblem uppercase tracking-widest text-red-500">
+              Dos Equipos Especializados
+            </p>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+              Elegí según <span class="text-red-600">tu vehículo</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Atención diferenciada para automotores y motocicletas en Centenera
+            908, Hurlingham, con líneas directas de WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {divisiones.map((div, idx) => {
+            const esMoto = idx === 1;
+            return (
+              <article class="video-card group rounded-2xl bg-[#121217] border border-neutral-800 hover:border-red-600/70 overflow-hidden flex flex-col transition-all duration-300 hover:shadow-[0_14px_40px_-16px_rgba(220,38,38,0.25)]">
+                <div class="grid grid-cols-1 sm:grid-cols-12 flex-1">
+                  <div class="sm:col-span-5 relative min-h-[230px] bg-neutral-950 overflow-hidden">
+                    <img
+                      src={div.imagen}
+                      alt={div.imagenAlt}
+                      loading="lazy"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <video
+                      class="video-hover absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-90 transition-opacity duration-300"
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      poster={div.poster}
+                    >
+                      <source src={div.video} type="video/mp4" />
+                    </video>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-[#121217]/80 pointer-events-none"></div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider bg-black/80 border border-white/15 text-neutral-200 backdrop-blur-sm">
+                      División {div.numero}
+                    </span>
+                  </div>
+
+                  <div class="sm:col-span-7 p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                      <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+                        {div.kicker}
+                      </span>
+
+                      <h3 class="font-headline font-bold uppercase text-2xl text-white">
+                        {div.titulo}
+                      </h3>
+
+                      <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                        {div.descripcion}
+                      </p>
+
+                      <ul class="space-y-1.5 pt-1">
+                        {div.highlights.map((h) => (
+                          <li class="text-xs text-neutral-200 flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+                      <a
+                        href={div.pageHref}
+                        data-track-cta={esMoto ? "division_motos" : "division_autos"}
+                        class={`inline-flex items-center gap-2 text-xs font-headline uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors ${
+                          esMoto
+                            ? "bg-white hover:bg-neutral-200 text-neutral-950 font-bold"
+                            : "bg-red-600 hover:bg-red-500 text-white"
+                        }`}
+                      >
+                        <span>{div.pageLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+
+                      <a
+                        href={div.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-location={esMoto ? "division_wa_motos" : "division_wa_autos"}
+                        class="text-xs font-medium text-neutral-300 hover:text-white transition-colors"
+                      >
+                        {div.whatsappLabel} ({div.phoneLabel}) ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ÍNDICE INTERACTIVO DE SERVICIOS + VISOR LATERAL -->
+    <section
+      id="capacidades"
+      data-track-section="home_capabilities"
+      class="scroll-mt-20 py-20 border-b border-neutral-800/90 bg-[#0a0a0c]"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="text-[11px] font-emblem uppercase tracking-widest text-red-500">
+              {capacidadesKicker}
+            </p>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+              {capacidadesTitlePrefix}{" "}
+              <span class="text-red-600">{capacidadesTitleHighlight}</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            {capacidadesSubtitle}
+          </p>
+        </div>
+
+        {destacados.length > 0 && primerDestacado && (
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 divide-y divide-neutral-800/80 rounded-2xl bg-[#111116] border border-neutral-800 overflow-hidden">
+              {destacados.map((item, index) => (
+                <button
+                  type="button"
+                  data-service-index={index}
+                  data-title={item.titulo}
+                  data-area={`${item.numero} • ${item.area}`}
+                  data-detail={item.detalle}
+                  data-image={item.imagen}
+                  data-alt={item.imagenAlt}
+                  data-href={item.href}
+                  class={`service-selector w-full text-left p-5 transition-all flex items-center justify-between gap-4 cursor-pointer ${
+                    index === 0
+                      ? "bg-[#1a1a22] text-white border-l-4 border-red-600"
+                      : "hover:bg-[#16161d] text-neutral-300 border-l-4 border-transparent"
+                  }`}
+                >
+                  <div class="space-y-1">
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
+                      {item.numero} • {item.area}
+                    </span>
+                    <span class="font-headline uppercase text-sm sm:text-base block">
+                      {item.titulo}
+                    </span>
+                    <span class="text-xs text-neutral-400 block lg:hidden pt-0.5">
+                      {item.detalle}
+                    </span>
+                  </div>
+                  <span class="text-red-500 text-sm shrink-0">→</span>
+                </button>
+              ))}
+            </div>
+
+            <div class="lg:col-span-5 lg:sticky lg:top-28 rounded-2xl bg-[#121217] border border-neutral-800 overflow-hidden shadow-2xl">
+              <div class="aspect-[16/10] bg-neutral-950 overflow-hidden relative">
+                <img
+                  id="service-preview-img"
+                  src={primerDestacado.imagen}
+                  alt={primerDestacado.imagenAlt}
+                  data-fallback={heroVideoPoster}
+                  class="w-full h-full object-cover transition-opacity duration-300"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#121217] via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 space-y-4">
+                <p
+                  id="service-preview-area"
+                  class="text-[11px] font-emblem uppercase tracking-widest text-red-500"
+                >
+                  {primerDestacado.numero} • {primerDestacado.area}
+                </p>
+                <h3
+                  id="service-preview-title"
+                  class="font-headline font-bold uppercase text-xl sm:text-2xl text-white"
+                >
+                  {primerDestacado.titulo}
+                </h3>
+                <p
+                  id="service-preview-detail"
+                  class="text-xs sm:text-sm text-neutral-300 leading-relaxed"
+                >
+                  {primerDestacado.detalle}
+                </p>
+                <div class="pt-2">
+                  <a
+                    id="service-preview-link"
+                    href={primerDestacado.href}
+                    data-track-cta="capability_preview_go"
+                    class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-headline text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition-colors"
+                  >
+                    <span>Ver especialidad completa</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- 4. PRECIOS ORIENTATIVOS DESTACADOS -->
+    {preciosDestacados.length > 0 && (
+      <PreciosOrientativos
+        id="precios"
+        kicker="Referencias de Taller Cantón & Moto Box"
+        tituloPrefix="Valores"
+        tituloHighlight="Orientativos"
+        subtitulo="Referencias iniciales para autos y motos en Hurlingham."
+        items={preciosDestacados}
+      />
+    )}
+
+    <!-- 5. FLUJO DE TRABAJO Y PRESUPUESTO PRESENCIAL -->
+    <section
+      data-track-section="home_workflow"
+      class="py-18 border-b border-neutral-800/90 bg-[#0e0e13]"
+    >
+      <div class="max-w-7xl mx-auto px-6 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-emblem uppercase tracking-widest text-red-500 block">
+              Método de Trabajo
+            </span>
+            <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+              Cómo presupuestamos y <span class="text-red-600">coordinamos</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+            Por WhatsApp te damos una referencia aproximada; en el taller con
+            turno definimos el presupuesto exacto sin sorpresas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pasos.map((paso) => (
+            <div class="card-industrial rounded-2xl p-6 bg-[#121217] border-neutral-800 space-y-2.5">
+              <span class="text-[11px] font-mono font-bold text-red-500 uppercase tracking-widest block">
+                Paso 0{paso.numero}
+              </span>
+              <h3 class="font-headline uppercase text-base text-white">
+                {paso.titulo}
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                {paso.descripcion}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REELS Y UBICACIÓN -->
+    <section
+      id="ubicacion"
+      data-track-section="home_location_reels"
+      class="scroll-mt-20 py-20 border-b border-neutral-800/90 bg-[#0a0a0c]"
+    >
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-baseline justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+                Registro Real del Taller
+              </span>
+              <h2 class="font-headline font-bold uppercase text-2xl sm:text-3xl text-white">
+                Procesos en <span class="text-red-600">Reels</span>
+              </h2>
+            </div>
+            <a
+              href="/trabajos/"
+              data-track-cta="reels_to_portfolio"
+              class="text-xs font-headline uppercase tracking-wider text-neutral-300 hover:text-red-500 transition-colors"
+            >
+              Ver galería →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {trabajos.map((item) => (
+              <a
+                href={item.reelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group rounded-2xl overflow-hidden bg-[#121217] border border-neutral-800 hover:border-red-600/70 transition-all block"
+              >
+                <div class="aspect-[16/10] bg-neutral-950 overflow-hidden relative">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 border border-white/15 text-[10px] font-mono text-white group-hover:bg-red-600 group-hover:border-red-500 transition-colors">
+                    {item.badge}
+                  </span>
+                </div>
+                <div class="p-4 space-y-1">
+                  <p class="font-headline uppercase text-xs text-white group-hover:text-red-400 transition-colors">
+                    {item.servicio}
+                  </p>
+                  <p class="text-xs text-neutral-400 line-clamp-1">
+                    {item.descripcion}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl p-6 bg-[#121217] border border-neutral-800 space-y-5">
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-emblem uppercase tracking-widest text-red-500">
+              Ubicación en Zona Oeste
+            </p>
+            <h2 class="font-headline font-bold uppercase text-xl sm:text-2xl text-white">
+              {direccion}
+            </h2>
+            <p class="text-xs text-neutral-400">{horarios}</p>
+          </div>
+
+          <div class="rounded-xl overflow-hidden border border-neutral-800 h-56 bg-neutral-950">
+            <iframe
+              title={`Ubicación de Taller Cantón en ${direccion}`}
+              src={mapEmbedUrl}
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <a
+              href={whatsappGeneralHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="map_card_wa"
+              class="text-xs font-headline uppercase tracking-wider text-white hover:text-red-400 transition-colors"
+            >
+              WhatsApp {telefonoVisible} ↗
+            </a>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="map_card_directions"
+              class="bg-white hover:bg-neutral-200 text-neutral-950 font-headline font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-colors"
+            >
+              Abrir Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <section
+      id="faqs"
+      data-track-section="home_faqs"
+      class="scroll-mt-20 py-20 border-b border-neutral-800/90 bg-[#0d0d11]"
+    >
+      <div class="max-w-4xl mx-auto px-6 space-y-8">
+        <div class="space-y-2 text-center">
+          <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+            Dudas Frecuentes
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+            Preguntas <span class="text-red-600">habituales</span>
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#131319] border border-neutral-800 open:border-red-600/50 transition-colors">
+              <summary class="cursor-pointer list-none p-5 flex items-center justify-between gap-4 font-headline uppercase text-xs sm:text-sm text-white">
+                <span>{faq.pregunta}</span>
+                <span class="text-red-500 text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <div class="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/80 pt-3.5">
+                {faq.respuesta}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CIERRE DUAL -->
+    <section
+      data-track-section="home_final_cta"
+      class="relative py-18 bg-[#111116] overflow-hidden"
+    >
+      {finalCtaImage && (
+        <img
+          src={finalCtaImage}
+          alt={finalCtaImageAlt}
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover opacity-15"
+        />
+      )}
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0c]/90 to-[#0a0a0c]/75"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="space-y-2 text-center lg:text-left max-w-2xl">
+          <span class="text-[10px] font-emblem uppercase tracking-widest text-red-500 block">
+            Recepción con Turno Previo • Centenera 908, Hurlingham
+          </span>
+          <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+            Coordiná la revisión de tu auto o moto
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            Escribinos por WhatsApp para recibir una orientación inicial y
+            agendar revisión presencial en el taller.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <a
+            href={chapaWhatsappHref || whatsappGeneralHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="final_cta_autos"
+            class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 text-white font-headline text-xs uppercase tracking-wider px-6 py-4 rounded-xl shadow-lg shadow-red-600/25 transition-all"
+          >
+            <span>WhatsApp Autos</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          {motoWhatsappHref && (
+            <a
+              href={motoWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-location="final_cta_motos"
+              class="inline-flex items-center gap-2 bg-white hover:bg-neutral-200 text-neutral-950 font-headline font-bold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-all"
+            >
+              <span>WhatsApp Moto Box</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".video-card").forEach((card) => {
+        const video = card.querySelector<HTMLVideoElement>(".video-hover");
+        if (video) {
+          card.addEventListener("mouseenter", () => {
+            video.play().catch(() => {});
+          });
+          card.addEventListener("mouseleave", () => {
+            video.pause();
+            video.currentTime = 0;
+          });
+        }
+      });
+
+      const selectors =
+        document.querySelectorAll<HTMLButtonElement>(".service-selector");
+      const previewImg = document.getElementById(
+        "service-preview-img",
+      ) as HTMLImageElement | null;
+      const previewArea = document.getElementById("service-preview-area");
+      const previewTitle = document.getElementById("service-preview-title");
+      const previewDetail = document.getElementById("service-preview-detail");
+      const previewLink = document.getElementById(
+        "service-preview-link",
+      ) as HTMLAnchorElement | null;
+
+      if (previewImg) {
+        previewImg.addEventListener("error", () => {
+          const fallback = previewImg.dataset.fallback;
+          if (fallback && previewImg.src !== fallback) {
+            previewImg.src = fallback;
+          }
+        });
+      }
+
+      selectors.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectors.forEach((b) => {
+            b.classList.remove("bg-[#1a1a22]", "text-white", "border-red-600");
+            b.classList.add("text-neutral-300", "border-transparent");
+          });
+          btn.classList.add("bg-[#1a1a22]", "text-white", "border-red-600");
+          btn.classList.remove("text-neutral-300", "border-transparent");
+
+          if (previewImg && btn.dataset.image) {
+            previewImg.src = btn.dataset.image;
+            previewImg.alt = btn.dataset.alt || "";
+          }
+          if (previewArea && btn.dataset.area)
+            previewArea.textContent = btn.dataset.area;
+          if (previewTitle && btn.dataset.title)
+            previewTitle.textContent = btn.dataset.title;
+          if (previewDetail && btn.dataset.detail)
+            previewDetail.textContent = btn.dataset.detail;
+          if (previewLink && btn.dataset.href)
+            previewLink.href = btn.dataset.href;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

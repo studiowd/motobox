@@ -1,0 +1,250 @@
+---
+import { getWhatsAppUrl, PHONE_LABELS } from "../utils/whatsapp";
+
+const whatsappAutos = getWhatsAppUrl("chapa");
+const whatsappMotos = getWhatsAppUrl("mecanica");
+const mapsUrl = "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A";
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  data-track-section="footer"
+  class="bg-[#070709] border-t border-neutral-800/90 text-neutral-300"
+>
+  <!-- Franja superior de canales directos -->
+  <div class="border-b border-neutral-800/70 bg-[#0b0b0e]">
+    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a
+        href={whatsappAutos}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-location="footer_card"
+        class="group rounded-2xl p-5 bg-[#111115] border border-neutral-800 hover:border-red-600/70 transition-all flex items-center justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+            División Automotores &amp; Seguros
+          </span>
+          <p class="font-headline text-sm sm:text-base text-white">
+            Chapa, Pintura y Estética
+          </p>
+          <p class="text-xs text-neutral-400">
+            WhatsApp directo:{" "}
+            <strong class="text-neutral-200">{PHONE_LABELS.taller}</strong>
+          </p>
+        </div>
+        <span class="w-10 h-10 rounded-xl bg-red-600/15 border border-red-600/35 text-red-500 group-hover:bg-red-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+          ↗
+        </span>
+      </a>
+
+      <a
+        href={whatsappMotos}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track-location="footer_card"
+        class="group rounded-2xl p-5 bg-[#111115] border border-neutral-800 hover:border-red-600/70 transition-all flex items-center justify-between gap-4"
+      >
+        <div class="space-y-1">
+          <span class="font-emblem text-[10px] uppercase tracking-widest text-neutral-300 block">
+            División Moto Box
+          </span>
+          <p class="font-headline text-sm sm:text-base text-white">
+            Mecánica, Service y Scanner JDiag
+          </p>
+          <p class="text-xs text-neutral-400">
+            WhatsApp directo:{" "}
+            <strong class="text-neutral-200">{PHONE_LABELS.motobox}</strong>
+          </p>
+        </div>
+        <span class="w-10 h-10 rounded-xl bg-white/5 border border-neutral-700 text-neutral-200 group-hover:bg-red-600 group-hover:border-red-500 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+          ↗
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Columnas principales -->
+  <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+    <!-- Marca y ubicación -->
+    <div class="lg:col-span-4 space-y-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 font-headline text-lg text-white"
+      >
+        TALLER <span class="text-red-600">CANTÓN</span>
+      </a>
+      <p class="text-xs text-neutral-400 leading-relaxed max-w-sm">
+        Taller especializado en chapa y pintura automotriz con igualación Match
+        Color, atención de siniestros, terminación estética y mecánica integral
+        de motos (Moto Box) en Hurlingham, Zona Oeste.
+      </p>
+      <div class="space-y-1.5 text-xs text-neutral-300 pt-1">
+        <p class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0"></span>
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-location="footer_maps"
+            class="hover:text-white transition-colors"
+          >
+            Centenera 908, Hurlingham, Buenos Aires ↗
+          </a>
+        </p>
+        <p class="flex items-center gap-2 text-neutral-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <span>Lun a Vie 9:00 a 18:00 hs • Sáb 9:00 a 13:00 hs</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Autos y Estética -->
+    <div class="lg:col-span-3 space-y-3">
+      <h3 class="font-emblem text-[10px] uppercase tracking-widest text-red-500">
+        Automotores &amp; Pintura
+      </h3>
+      <ul class="space-y-2 text-xs">
+        <li>
+          <a
+            href="/chapa-y-pintura/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Chapa y Pintura Automotriz
+          </a>
+        </li>
+        <li>
+          <a
+            href="/aseguradoras/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Siniestros y Seguros (Autos)
+          </a>
+        </li>
+        <li>
+          <a
+            href="/terminacion-estetica/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Pulido y Terminación Estética
+          </a>
+        </li>
+        <li>
+          <a
+            href="/trabajos/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Trabajos Realizados
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Moto Box -->
+    <div class="lg:col-span-3 space-y-3">
+      <h3 class="font-emblem text-[10px] uppercase tracking-widest text-neutral-300">
+        Moto Box — Motos
+      </h3>
+      <ul class="space-y-2 text-xs">
+        <li>
+          <a
+            href="/mecanica-de-motos/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Taller Mecánico de Motos
+          </a>
+        </li>
+        <li>
+          <a
+            href="/mecanica-de-motos/service-mantenimiento/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Service y Mantenimiento
+          </a>
+        </li>
+        <li>
+          <a
+            href="/mecanica-de-motos/scanner-diagnostico-jdiag/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Scanner JDiag M400 Pro
+          </a>
+        </li>
+        <li>
+          <a
+            href="/mecanica-de-motos/chapa-pintura-estetica/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Pintura y Estética de Motos
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- El Taller y Redes -->
+    <div class="lg:col-span-2 space-y-3">
+      <h3 class="font-emblem text-[10px] uppercase tracking-widest text-neutral-400">
+        Institucional
+      </h3>
+      <ul class="space-y-2 text-xs">
+        <li>
+          <a
+            href="/nosotros/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Sobre Nosotros
+          </a>
+        </li>
+        <li>
+          <a
+            href="/contacto/"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            Contacto y Precios
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/canton_carroceria_pintura/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            IG Taller Cantón ↗
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/motoboxcanton/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            IG Moto Box ↗
+          </a>
+        </li>
+        <li>
+          <a
+            href="/privacidad/"
+            class="text-neutral-500 hover:text-neutral-300 transition-colors"
+          >
+            Privacidad
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="border-t border-neutral-900 py-5">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-neutral-500">
+      <p>
+        © {currentYear} Taller Cantón &amp; Moto Box. Todos los derechos
+        reservados.
+      </p>
+      <p>
+        Hurlingham • Villa Tesei • Morón • Castelar • Ituzaingó • Zona Oeste
+      </p>
+    </div>
+  </div>
+</footer>

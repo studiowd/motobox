@@ -1,0 +1,379 @@
+---
+// src/pages/index.astro
+import HomeLandingLayout from "../layouts/HomeLandingLayout.astro";
+import { getWhatsAppUrl, PHONE_LABELS } from "../utils/whatsapp";
+import {
+  PRECIOS_AUTOS_CHAPA,
+  PRECIOS_ESTETICA,
+  PRECIOS_MOTO_SERVICE,
+  PRECIOS_MOTO_SCANNER,
+  PRECIOS_MOTO_PINTURA,
+} from "../data/precios";
+
+const whatsappChapa = getWhatsAppUrl("chapa");
+const whatsappMotos = getWhatsAppUrl("mecanica");
+const whatsappTurno = getWhatsAppUrl("turno");
+const SITE_URL = "https://tallercanton.com.ar";
+
+const redes = {
+  instagramTaller: "https://www.instagram.com/canton_carroceria_pintura/",
+  instagramMotoBox: "https://www.instagram.com/motoboxcanton/",
+  instagramReels: "https://www.instagram.com/canton_carroceria_pintura/reels/",
+  motoBoxReels: "https://www.instagram.com/motoboxcanton/reels/",
+  tiktok: "https://www.tiktok.com/@tallercanton",
+  maps: "https://maps.app.goo.gl/yKuUTL5EUiTeFoF6A",
+  whatsapp: whatsappTurno,
+  telefonoVisible: PHONE_LABELS.taller,
+  chapaPhoneHref: "tel:+541133419375",
+  chapaPhoneLabel: PHONE_LABELS.taller,
+  motoPhoneHref: "tel:+541121787278",
+  motoPhoneLabel: PHONE_LABELS.motobox,
+  direccion: "Centenera 908, Hurlingham, Buenos Aires",
+  horariosCortos: "Lun a Vie 9 a 18 hs • Sáb 9 a 13 hs",
+};
+
+const quickLinks = [
+  { label: "Chapa y Pintura", href: "/chapa-y-pintura/", tag: "Autos" },
+  { label: "Siniestros y Seguros", href: "/aseguradoras/", tag: "Autos" },
+  {
+    label: "Pulido y Estética",
+    href: "/terminacion-estetica/",
+    tag: "Detalle",
+  },
+  { label: "Moto Box", href: "/mecanica-de-motos/", tag: "Motos" },
+  {
+    label: "Service Preventivo",
+    href: "/mecanica-de-motos/service-mantenimiento/",
+    tag: "Motos",
+  },
+  {
+    label: "Scanner JDiag",
+    href: "/mecanica-de-motos/scanner-diagnostico-jdiag/",
+    tag: "Motos",
+  },
+];
+
+const preciosHome = [
+  PRECIOS_AUTOS_CHAPA[0],
+  PRECIOS_AUTOS_CHAPA[2],
+  PRECIOS_ESTETICA[0],
+  PRECIOS_MOTO_SERVICE[0],
+  PRECIOS_MOTO_SCANNER[0],
+  PRECIOS_MOTO_PINTURA[0],
+];
+
+const faqs = [
+  {
+    pregunta:
+      "¿Los presupuestos por fotos de WhatsApp son exactos o aproximados?",
+    respuesta:
+      "Las cotizaciones enviadas por fotos de WhatsApp son únicamente aproximadas y orientativas. Para entregarte un presupuesto preciso y definitivo coordinamos un turno para revisar el auto o la moto de forma presencial en Centenera 908, Hurlingham.",
+  },
+  {
+    pregunta: "¿Trabajan con compañías de seguros en autos y motos?",
+    respuesta:
+      "Realizamos presupuestos y reparaciones por siniestros y seguros únicamente para automóviles (reclamos de terceros y pólizas Todo Riesgo). Por el momento no tomamos motos por seguro; en motos realizamos todos los trabajos de pintura y estética de forma particular abonando directo el cliente.",
+  },
+  {
+    pregunta: "¿Atienden con turno previo en Hurlingham?",
+    respuesta:
+      "Sí. Coordinamos día y horario por WhatsApp (11 3341-9375 para autos y 11 2178-7278 para Moto Box) para recibir cada unidad con orden y dedicarle el tiempo necesario a la evaluación.",
+  },
+  {
+    pregunta: "¿Qué hacen en Moto Box para motocicletas?",
+    respuesta:
+      "En Moto Box realizamos service preventivo según manual, ajuste con torquímetro calibrado, frenos, transmisión, escaneo computarizado con JDiag M400 Pro (inyección, ABS y pre-compra) y pintura/estética particular de tanques y cachas.",
+  },
+  {
+    pregunta: "¿De qué localidades reciben vehículos?",
+    respuesta:
+      "Estamos en Centenera 908, Hurlingham, y recibimos habitualmente autos y motos de Villa Tesei, William Morris, El Palomar, Morón, Castelar, Ituzaingó, San Miguel y toda Zona Oeste.",
+  },
+];
+
+const seoSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    name: "Taller Cantón & Moto Box",
+    url: `${SITE_URL}/`,
+    description:
+      "Taller de chapa y pintura automotriz, reparación de siniestros para autos, pulido estético y taller mecánico de motos Moto Box (service y scanner JDiag M400 Pro) en Hurlingham, Zona Oeste.",
+    telephone: "+54-11-3341-9375",
+    priceRange: "$$",
+    hasMap: redes.maps,
+    image:
+      "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Centenera 908",
+      addressLocality: "Hurlingham",
+      addressRegion: "Buenos Aires",
+      addressCountry: "AR",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday"],
+        opens: "09:00",
+        closes: "13:00",
+      },
+    ],
+    areaServed: [
+      "Hurlingham",
+      "Villa Tesei",
+      "William Morris",
+      "El Palomar",
+      "Morón",
+      "Castelar",
+      "Ituzaingó",
+      "Zona Oeste",
+    ],
+    sameAs: [redes.instagramTaller, redes.instagramMotoBox, redes.tiktok],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.pregunta,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.respuesta,
+      },
+    })),
+  },
+];
+---
+
+<HomeLandingLayout
+  title="Taller de Chapa y Pintura y Mecánica de Motos en Hurlingham | Taller Cantón"
+  description="Taller Cantón en Hurlingham, Zona Oeste: chapa y pintura automotriz con igualación Match Color, presupuestos para seguros de autos, pulido y Moto Box (service y scanner JDiag de motos)."
+  seoSchema={seoSchema}
+  heroBadge="Centenera 908 • Hurlingham, Zona Oeste"
+  heroTitleLine1="TALLER"
+  heroTitleHighlight="CANTÓN"
+  heroHeadingSecondary="Chapa y Pintura Automotriz • Mecánica y Diagnóstico de Motos"
+  heroSubtitle="Dos equipos especializados en la misma sede de Hurlingham: reparación de carrocería, pintura con igualación Match Color y siniestros para tu auto, más service preventivo, mecánica multimarca y escaneo JDiag para tu moto."
+  heroVideoPoster="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/Aprilia%20457%20-%20360_%20(1).mp4"
+  heroVideoSrc="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/Aprilia%20457%20-%20360_%20(1).mp4"
+  primaryCtaHref={redes.whatsapp}
+  primaryCtaLabel="Consultar por WhatsApp"
+  secondaryCtaHref="#divisiones"
+  secondaryCtaLabel="Ver divisiones"
+  quickLinks={quickLinks}
+  chapaPhoneHref={redes.chapaPhoneHref}
+  chapaPhoneLabel={redes.chapaPhoneLabel}
+  chapaWhatsappHref={whatsappChapa}
+  motoPhoneHref={redes.motoPhoneHref}
+  motoPhoneLabel={redes.motoPhoneLabel}
+  motoWhatsappHref={whatsappMotos}
+  divisiones={[
+    {
+      numero: "01",
+      kicker: "Automotores & Aseguradoras",
+      titulo: "Chapa y Pintura",
+      descripcion:
+        "Reparación artesanal de carrocería y paneles, pintura automotriz con igualación de color original (Match Color), presupuestos para seguros de autos y terminación estética.",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+      imagenAlt: "Trabajo de chapa y pintura automotriz en Taller Cantón",
+      poster:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+      video:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/amarok.mp4",
+      pageHref: "/chapa-y-pintura/",
+      pageLabel: "Ver Chapa y Pintura",
+      phoneHref: redes.chapaPhoneHref,
+      phoneLabel: redes.chapaPhoneLabel,
+      whatsappHref: whatsappChapa,
+      whatsappLabel: "Cotizar auto",
+      highlights: [
+        "Desabollado, escuadre y recuperación de líneas originales",
+        "Igualación exacta de tono original (Match Color) y alto brillo",
+        "Presupuestos de siniestros para terceros y franquicias (autos)",
+        "Pulido, restauración de ópticas y garantía escrita",
+      ],
+    },
+    {
+      numero: "02",
+      kicker: "Motocicletas Multimarca",
+      titulo: "Moto Box",
+      descripcion:
+        "Service preventivo según manual, mecánica integral con torquímetro calibrado, diagnóstico computarizado JDiag M400 Pro, escapes y pintura particular de motos.",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+      imagenAlt: "Mecánica y service de motos en Moto Box Hurlingham",
+      poster:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+      video:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/videos/Aprilia%20457%20-%20360_%20(1).mp4",
+      pageHref: "/mecanica-de-motos/",
+      pageLabel: "Entrar a Moto Box",
+      phoneHref: redes.motoPhoneHref,
+      phoneLabel: redes.motoPhoneLabel,
+      whatsappHref: whatsappMotos,
+      whatsappLabel: "WhatsApp Moto",
+      highlights: [
+        "Service por kilometraje, regulación de válvulas y transmisión",
+        "Scanner JDiag M400 Pro multimarca y chequeo pre-compra",
+        "Inyección electrónica, ABS, sistema de carga y reset ECU",
+        "Pintura de tanques, cachas y arreglos estéticos particulares",
+      ],
+    },
+  ]}
+  capacidadesKicker="Servicios Principales"
+  capacidadesTitlePrefix="Qué resolvemos en"
+  capacidadesTitleHighlight="El Taller"
+  capacidadesSubtitle="Seleccioná cada especialidad para conocer el alcance técnico e ingresar a su página dedicada."
+  destacados={[
+    {
+      numero: "01",
+      area: "Automotores",
+      titulo: "Chapa, Desabollado y Carrocería",
+      detalle:
+        "Recuperación de golpes, abolladuras, reemplazo de paneles y alineación de puertas, capot y paragolpes.",
+      href: "/chapa-y-pintura/",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+      imagenAlt: "Reparación de carrocería y chapa automotriz en Taller Cantón",
+      icono: "chapa",
+    },
+    {
+      numero: "02",
+      area: "Pintura Automotriz",
+      titulo: "Pintura e Igualación Match Color",
+      detalle:
+        "Colorimetría según código original en autos nacionales e importados, preparación minuciosa de base y barnices con filtro UV.",
+      href: "/chapa-y-pintura/#servicio-pintura",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/male-painter-hazmat-suit-inside-car-shop.jpg",
+      imagenAlt: "Pintura automotriz en Taller Cantón Hurlingham",
+      icono: "pintura",
+    },
+    {
+      numero: "03",
+      area: "Seguros (Solo Autos)",
+      titulo: "Siniestros y Presupuestos para Aseguradoras",
+      detalle:
+        "Presupuestos detallados para reclamos de terceros, pólizas Todo Riesgo con franquicia y reparaciones particulares de automóviles.",
+      href: "/aseguradoras/",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/asdaj3.webp",
+      imagenAlt: "Evaluación y preparación de vehículo por siniestro",
+      icono: "seguros",
+    },
+    {
+      numero: "04",
+      area: "Moto Box",
+      titulo: "Service y Mantenimiento de Motos",
+      detalle:
+        "Cambio de aceite y filtros, regulación de luz de válvulas, frenos, fluidos y kit de transmisión ajustados con torquímetro.",
+      href: "/mecanica-de-motos/service-mantenimiento/",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+      imagenAlt: "Service y mantenimiento de motocicleta en Moto Box",
+      icono: "motos",
+    },
+    {
+      numero: "05",
+      area: "Diagnóstico Moto Box",
+      titulo: "Scanner JDiag M400 Pro y Pre-Compra",
+      detalle:
+        "Lectura de fallas en inyección electrónica y ABS, prueba de batería/carga, reset de luz de service y revisión de motos usadas.",
+      href: "/mecanica-de-motos/scanner-diagnostico-jdiag/",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg",
+      imagenAlt: "Diagnóstico electrónico de motocicletas con JDiag M400 Pro",
+      icono: "scanner",
+    },
+    {
+      numero: "06",
+      area: "Autos y Motos",
+      titulo: "Pulido, Ópticas y Pintura de Motos",
+      detalle:
+        "Corrección de laca, abrillantado y restauración de ópticas, más reparación y pintura particular de tanques, cachas y plásticos.",
+      href: "/terminacion-estetica/",
+      imagen:
+        "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+      imagenAlt: "Terminación estética y pintura de piezas en Taller Cantón",
+      icono: "estetica",
+    },
+  ]}
+  preciosDestacados={preciosHome}
+  pasos={[
+    {
+      numero: "1",
+      titulo: "Orientación por WhatsApp",
+      descripcion:
+        "Nos enviás fotos o datos del modelo y te damos una estimación inicial aproximada.",
+    },
+    {
+      numero: "2",
+      titulo: "Revisión presencial",
+      descripcion:
+        "Con turno coordinado vemos el vehículo en el taller para definir el presupuesto exacto.",
+    },
+    {
+      numero: "3",
+      titulo: "Trabajo controlado",
+      descripcion:
+        "Ejecutamos las tareas acordadas enviándote fotos y videos reales del avance.",
+    },
+    {
+      numero: "4",
+      titulo: "Control y entrega",
+      descripcion:
+        "Verificamos terminaciones, funcionamiento y ajustes finales antes de entregarte la unidad.",
+    },
+  ]}
+  faqs={faqs}
+  trabajos={[
+    {
+      servicio: "Chapa y Pintura en Camioneta",
+      descripcion: "Preparación de paneles y terminación Match Color",
+      src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/chapa/canton-amarok.jpeg",
+      alt: "Reel de chapa y pintura automotriz en Taller Cantón",
+      reelUrl: redes.instagramReels,
+      badge: "Reel Autos ↗",
+    },
+    {
+      servicio: "Aprilia RS 457 — Full System",
+      descripcion: "Instalación de escape y service en Moto Box",
+      src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp",
+      alt: "Reel de mecánica de motos en Moto Box",
+      reelUrl: "https://www.instagram.com/reel/Df-7vjatlpm/",
+      badge: "Reel Moto ↗",
+    },
+    {
+      servicio: "Benelli TNT 300 — Pintura",
+      descripcion: "Pintura de piezas de moto y estética final",
+      src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/service-fz.jpeg",
+      alt: "Trabajo de pintura en Moto Box Taller Cantón",
+      reelUrl: "https://www.instagram.com/reel/DgKTxWRTifi/",
+      badge: "Reel Pintura ↗",
+    },
+    {
+      servicio: "Diagnóstico y Mantenimiento",
+      descripcion: "Más entregas semanales en @motoboxcanton",
+      src: "https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/mantenimiento-de-motos-speedy-2.jpg",
+      alt: "Todos los Reels de Moto Box en Instagram",
+      reelUrl: redes.motoBoxReels,
+      badge: "Ver Canal ↗",
+    },
+  ]}
+  direccion={redes.direccion}
+  horarios={redes.horariosCortos}
+  mapsUrl={redes.maps}
+  mapEmbedUrl="https://www.google.com/maps?q=Centenera%20908%20Hurlingham&output=embed"
+  telefonoVisible={redes.telefonoVisible}
+  whatsappGeneralHref={redes.whatsapp}
+  finalCtaImage="https://pub-804fbc180fcb4c0d895ad136b3f91ede.r2.dev/images/motos/aprilia-457-service.webp"
+  finalCtaImageAlt="Taller Cantón y Moto Box en Hurlingham"
+/>

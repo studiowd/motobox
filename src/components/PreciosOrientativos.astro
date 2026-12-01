@@ -1,0 +1,121 @@
+---
+import {
+  MOSTRAR_PRECIOS,
+  buildPrecioWhatsappHref,
+  type PrecioServicio,
+} from "../data/precios";
+
+export interface Props {
+  id?: string;
+  kicker?: string;
+  tituloPrefix?: string;
+  tituloHighlight?: string;
+  subtitulo?: string;
+  items: PrecioServicio[];
+  notaExtra?: string;
+}
+
+const {
+  id = "precios",
+  kicker = "Valores de Referencia",
+  tituloPrefix = "Precios",
+  tituloHighlight = "Orientativos",
+  subtitulo = "Referencias aproximadas para que tengas una idea clara antes de escribirnos.",
+  items = [],
+  notaExtra,
+} = Astro.props;
+---
+
+{MOSTRAR_PRECIOS && items.length > 0 && (
+<section
+  id={id}
+  class="scroll-mt-24 py-18 bg-[#0c0c10] border-y border-neutral-800/90"
+>
+  <div class="max-w-7xl mx-auto px-6 space-y-8">
+    <!-- Encabezado -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="font-emblem text-[10px] uppercase tracking-widest text-red-500 block">
+          {kicker}
+        </span>
+        <h2 class="font-headline font-bold uppercase text-2xl sm:text-4xl text-white">
+          {tituloPrefix} <span class="text-red-600">{tituloHighlight}</span>
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-neutral-400 max-w-md">
+        {subtitulo}
+      </p>
+    </div>
+
+    <!-- Aviso importante sobre presupuesto aproximado vs presencial -->
+    <div class="rounded-2xl p-4 sm:p-5 bg-[#141215] border border-red-600/35 flex items-start gap-3.5">
+      <span class="w-2 h-2 rounded-full bg-red-500 mt-1.5 shrink-0"></span>
+      <div class="text-xs sm:text-sm text-neutral-200 leading-relaxed space-y-1">
+        <p>
+          <strong class="text-white">Importante sobre las cotizaciones:</strong>{" "}
+          Los valores publicados y las estimaciones enviadas por fotos de WhatsApp son{" "}
+          <strong class="text-red-400">únicamente aproximados</strong>. El presupuesto preciso y definitivo se confirma{" "}
+          <strong class="text-white">revisando el vehículo o la moto de forma presencial con turno previo</strong> en Centenera 908, Hurlingham.
+        </p>
+        {notaExtra && <p class="text-neutral-400 text-xs">{notaExtra}</p>}
+      </div>
+    </div>
+
+    <!-- Grilla de precios / cotización directa -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {items.map((item) => {
+        const waHref = buildPrecioWhatsappHref(item);
+        const esACotizar =
+          !item.precio ||
+          item.precio.trim() === "Desde $" ||
+          item.precio.toLowerCase().includes("cotizar");
+        return (
+          <article class="card-industrial rounded-2xl p-6 bg-[#121217] border-neutral-800 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-baseline justify-between gap-3 border-b border-neutral-800/80 pb-3">
+                <div>
+                  <span class="font-headline font-bold text-lg sm:text-xl text-white block">
+                    {esACotizar ? "A cotizar" : item.precio}
+                  </span>
+                  {item.unidad && (
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+                      {item.unidad}
+                    </span>
+                  )}
+                </div>
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-red-600/15 text-red-400 border border-red-600/30 shrink-0">
+                  {esACotizar ? "Según modelo" : "Aprox."}
+                </span>
+              </div>
+
+              <h3 class="font-headline font-bold uppercase text-sm sm:text-base text-white leading-snug">
+                {item.servicio}
+              </h3>
+
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                {item.detalle}
+              </p>
+            </div>
+
+            <div>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-event="price_inquiry_click"
+                data-track-location="prices_section"
+                data-service-name={item.servicio}
+                data-price-ref={item.precio}
+                class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-red-600/15 hover:bg-red-600 border border-red-600/45 hover:border-red-500 text-xs font-headline uppercase tracking-wider text-white transition-colors"
+              >
+                <span>Cotizar por WhatsApp</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+)}
